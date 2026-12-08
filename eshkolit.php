@@ -10,7 +10,6 @@
  * Text Domain: eshkolit
  * Domain Path: /languages
  * Author: Eshkolit
- * Author URI: https://eshkolit.com
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  */
