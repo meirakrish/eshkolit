@@ -96,10 +96,10 @@ class Eshkolit_Address {
 	}
 
 	public static function normalize_myaccount_billing( $value ) {
-		return ( wc_clean( wp_unslash( $_POST['billing_country'] ?? '' ) ) === 'IL' ) ? self::fix( $value ) : $value; // phpcs:ignore WordPress.Security.NonceVerification -- WooCommerce verifies the form nonce.
+		return ( sanitize_text_field( wp_unslash( $_POST['billing_country'] ?? '' ) ) === 'IL' ) ? self::fix( $value ) : $value; // phpcs:ignore WordPress.Security.NonceVerification -- WooCommerce verifies the form nonce.
 	}
 
 	public static function normalize_myaccount_shipping( $value ) {
-		return ( wc_clean( wp_unslash( $_POST['shipping_country'] ?? '' ) ) === 'IL' ) ? self::fix( $value ) : $value; // phpcs:ignore WordPress.Security.NonceVerification
+		return ( sanitize_text_field( wp_unslash( $_POST['shipping_country'] ?? '' ) ) === 'IL' ) ? self::fix( $value ) : $value; // phpcs:ignore WordPress.Security.NonceVerification
 	}
 }

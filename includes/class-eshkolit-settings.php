@@ -163,7 +163,7 @@ class Eshkolit_Settings {
 			return;
 		}
 		// Modules page: one switch per available module. WooCommerce has already checked the nonce.
-		$posted = isset( $_POST['eshkolit_module'] ) ? array_map( 'sanitize_key', array_keys( (array) wp_unslash( $_POST['eshkolit_module'] ) ) ) : array(); // phpcs:ignore WordPress.Security.NonceVerification
+		$posted = isset( $_POST['eshkolit_module'] ) ? array_map( 'sanitize_key', array_keys( (array) map_deep( wp_unslash( $_POST['eshkolit_module'] ), 'sanitize_text_field' ) ) ) : array(); // phpcs:ignore WordPress.Security.NonceVerification
 		foreach ( Eshkolit_Modules::all() as $key => $m ) {
 			if ( 'available' === $m['status'] && ! empty( $m['option'] ) ) {
 				update_option( $m['option'], in_array( $key, $posted, true ) ? 'yes' : 'no' );

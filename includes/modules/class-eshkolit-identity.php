@@ -153,7 +153,7 @@ class Eshkolit_Identity {
 			}
 			$formatted = Eshkolit_Validate::phone( $phone );
 			if ( ! $formatted ) {
-				throw new \Automattic\WooCommerce\StoreApi\Exceptions\RouteException( 'eshkolit_invalid_phone', self::phone_error(), 400 );
+				throw new \Automattic\WooCommerce\StoreApi\Exceptions\RouteException( 'eshkolit_invalid_phone', wp_kses( self::phone_error(), array() ), 400 );
 			}
 			if ( $formatted !== $phone ) {
 				$order->{"set_{$type}_phone"}( $formatted );

@@ -456,7 +456,7 @@ class Eshkolit_Checklist {
 			array(
 				'timeout'     => 8,
 				'redirection' => 3,
-				'sslverify'   => apply_filters( 'https_local_ssl_verify', false ),
+				'sslverify'   => apply_filters( 'https_local_ssl_verify', false ), // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress core hook.
 				'headers'     => array( 'Cache-Control' => 'no-cache' ),
 			)
 		);
@@ -510,7 +510,7 @@ class Eshkolit_Checklist {
 	/* ---------- screen ---------- */
 
 	public static function render() {
-		$GLOBALS['hide_save_button'] = true; // nothing to save on this screen
+		$GLOBALS['hide_save_button'] = true; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- WooCommerce core flag. // nothing to save on this screen
 
 		$checks = self::checks();
 		$count  = array( self::PASS => 0, self::WARN => 0, self::FAIL => 0 );

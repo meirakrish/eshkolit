@@ -197,9 +197,9 @@ add_action(
 			return;
 		}
 		$user = wp_get_current_user();
-		$cur  = (string) wp_unslash( $_POST['eshkolit_pw_cur'] ?? '' );
-		$new  = (string) wp_unslash( $_POST['eshkolit_pw_new'] ?? '' );
-		$rep  = (string) wp_unslash( $_POST['eshkolit_pw_rep'] ?? '' );
+		$cur  = (string) wp_unslash( $_POST['eshkolit_pw_cur'] ?? '' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- passwords must not be altered.
+		$new  = (string) wp_unslash( $_POST['eshkolit_pw_new'] ?? '' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- passwords must not be altered.
+		$rep  = (string) wp_unslash( $_POST['eshkolit_pw_rep'] ?? '' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- passwords must not be altered.
 		$err  = '';
 		if ( ! wp_check_password( $cur, $user->user_pass, $user->ID ) ) {
 			$err = 'הסיסמה הנוכחית שגויה.';

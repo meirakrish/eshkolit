@@ -255,7 +255,7 @@ class Eshkolit_Shabbat {
 
 	public static function store_api_block() {
 		if ( self::current() ) {
-			throw new \Automattic\WooCommerce\StoreApi\Exceptions\RouteException( 'eshkolit_closed', self::message(), 403 );
+			throw new \Automattic\WooCommerce\StoreApi\Exceptions\RouteException( 'eshkolit_closed', wp_kses( self::message(), array() ), 403 );
 		}
 	}
 

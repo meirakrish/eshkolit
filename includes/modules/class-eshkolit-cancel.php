@@ -400,7 +400,7 @@ class Eshkolit_Cancel {
 	/* ---------- handling the form ---------- */
 
 	public static function handle() {
-		if ( 'POST' !== ( $_SERVER['REQUEST_METHOD'] ?? '' ) || empty( $_POST['eshkolit_cancel_step'] ) || ! self::is_form_page() ) {
+		if ( 'POST' !== sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ?? '' ) ) || empty( $_POST['eshkolit_cancel_step'] ) || ! self::is_form_page() ) {
 			return;
 		}
 		$step = sanitize_key( wp_unslash( $_POST['eshkolit_cancel_step'] ) );
@@ -412,7 +412,7 @@ class Eshkolit_Cancel {
 		}
 
 		if ( 'lookup' === $step ) {
-			$order = self::find_order( wp_unslash( $_POST['eshkolit_order'] ?? '' ), wp_unslash( $_POST['eshkolit_email'] ?? '' ) );
+			$order = self::find_order( sanitize_text_field( wp_unslash( $_POST['eshkolit_order'] ?? '' ) ), sanitize_email( wp_unslash( $_POST['eshkolit_email'] ?? '' ) ) );
 			if ( ! $order ) {
 				self::fail( __( 'We could not find an order with this number and email.', 'eshkolit' ) );
 			}
@@ -590,7 +590,7 @@ class Eshkolit_Cancel {
 			return;
 		}
 		if ( isset( $_POST['eshkolit_fee'] ) ) {
-			update_post_meta( $id, '_eshkolit_fee', max( 0, round( (float) wp_unslash( $_POST['eshkolit_fee'] ), 2 ) ) );
+			update_post_meta( $id, '_eshkolit_fee', max( 0, round( (float) sanitize_text_field( wp_unslash( $_POST['eshkolit_fee'] ) ), 2 ) ) );
 		}
 		if ( isset( $_POST['eshkolit_note'] ) ) {
 			update_post_meta( $id, '_eshkolit_note', sanitize_textarea_field( wp_unslash( $_POST['eshkolit_note'] ) ) );

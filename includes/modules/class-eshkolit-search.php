@@ -142,7 +142,7 @@ class Eshkolit_Search {
 
 		// Pass 1: the words with their endings varied. Pass 2 (only if pass 1 finds nothing): also without prefix letters.
 		$sql = self::condition( $terms, false );
-		$hit = $wpdb->get_var( "SELECT 1 FROM {$wpdb->posts} WHERE post_type = 'product' AND post_status = 'publish' {$sql} LIMIT 1" ); // phpcs:ignore WordPress.DB.PreparedSQL -- built with prepare() in condition().
+		$hit = $wpdb->get_var( "SELECT 1 FROM {$wpdb->posts} WHERE post_type = 'product' AND post_status = 'publish' {$sql} LIMIT 1" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL, PluginCheck.Security.DirectDB.UnescapedDBParameter -- built with prepare() in condition(); runs inside the search query filter.
 		if ( ! $hit ) {
 			$sql = self::condition( $terms, true );
 		}
@@ -169,7 +169,7 @@ class Eshkolit_Search {
 		$terms = array_values( array_filter( array_map( array( __CLASS__, 'clean' ), preg_split( '/\s+/u', $typed ) ), 'strlen' ) );
 		// Titles only, like WooCommerce's own Store API search.
 		$cond = self::condition( $terms, false, array( 'post_title' ) );
-		$hit  = $wpdb->get_var( "SELECT 1 FROM {$wpdb->posts} WHERE post_type = 'product' AND post_status = 'publish' {$cond} LIMIT 1" ); // phpcs:ignore WordPress.DB.PreparedSQL
+		$hit  = $wpdb->get_var( "SELECT 1 FROM {$wpdb->posts} WHERE post_type = 'product' AND post_status = 'publish' {$cond} LIMIT 1" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL, PluginCheck.Security.DirectDB.UnescapedDBParameter -- built with prepare() in condition().
 		if ( ! $hit ) {
 			$cond = self::condition( $terms, true, array( 'post_title' ) );
 		}
@@ -183,19 +183,20 @@ class Eshkolit_Search {
 	/** " AND (word1 forms) AND (word2 forms)" — each form matched at the start of a word in title, excerpt or content. */
 	private static function condition( $terms, $strip_prefixes, $columns = array( 'post_title', 'post_excerpt', 'post_content' ) ) {
 		global $wpdb;
-		$and = array();
+		$columns = array_values( array_intersect( (array) $columns, array( 'post_title', 'post_excerpt', 'post_content' ) ) ); // fixed column names only
+		$and     = array();
 		foreach ( $terms as $term ) {
 			$or = array();
 			// The word as typed matches anywhere, exactly like WooCommerce, so results are never fewer than before.
 			foreach ( $columns as $col ) {
-				$or[] = $wpdb->prepare( "{$wpdb->posts}.{$col} LIKE %s", '%' . $wpdb->esc_like( $term ) . '%' );
+				$or[] = $wpdb->prepare( "{$wpdb->posts}.{$col} LIKE %s", '%' . $wpdb->esc_like( $term ) . '%' ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $col comes from a fixed whitelist.
 			}
 			// Generated forms must start a word, so "בירה" finds "בירה" but not "דבירה".
 			foreach ( array_slice( self::variants( $term, $strip_prefixes ), 1 ) as $v ) {
 				$start = $wpdb->esc_like( $v ) . '%';
 				$mid   = '% ' . $wpdb->esc_like( $v ) . '%';
 				foreach ( $columns as $col ) {
-					$or[] = $wpdb->prepare( "{$wpdb->posts}.{$col} LIKE %s OR {$wpdb->posts}.{$col} LIKE %s", $start, $mid );
+					$or[] = $wpdb->prepare( "{$wpdb->posts}.{$col} LIKE %s OR {$wpdb->posts}.{$col} LIKE %s", $start, $mid ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $col comes from a fixed whitelist.
 				}
 			}
 			$and[] = '(' . implode( ' OR ', $or ) . ')';

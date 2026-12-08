@@ -2,7 +2,7 @@
 Contributors: eshkolit
 Tags: woocommerce, israel, hebrew, checkout, shabbat
 Requires at least: 6.4
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Requires Plugins: woocommerce
 Stable tag: 1.0.0
