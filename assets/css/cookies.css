@@ -1,0 +1,17 @@
+.ilc-ck{position:fixed;inset-inline:0;bottom:0;z-index:99999;background:#fff;border-top:1px solid #d0d5dd;box-shadow:0 -4px 20px rgba(0,0,0,.12);font-size:15px;line-height:1.5;color:#1f2937}
+.ilc-ck-in{max-width:960px;margin:0 auto;padding:16px 20px}
+.ilc-ck-title{display:block;margin-bottom:4px;font-size:16px}
+.ilc-ck-text{margin:0 0 12px}
+.ilc-ck-opts{display:grid;gap:8px;margin:0 0 12px}
+.ilc-ck-row{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.ilc-ck-row span{display:flex;flex-direction:column}
+.ilc-ck-row small{color:#6b7280}
+.ilc-ck-btns{display:flex;gap:10px;flex-wrap:wrap}
+.ilc-ck-btn{padding:9px 18px;border:2px solid #1d6fd6;background:#1d6fd6;color:#fff;border-radius:8px;font:inherit;font-weight:600;cursor:pointer}
+.ilc-ck-btn:nth-child(2){background:#fff;color:#1d6fd6}
+.ilc-ck-btn.is-link{background:none;border-color:transparent;color:#1d6fd6;text-decoration:underline}
+.ilc-ck-btn:focus-visible,.ilc-ck-badge:focus-visible{outline:3px solid #f0a030;outline-offset:2px}
+.ilc-ck-badge{position:fixed;inset-inline-start:14px;bottom:14px;z-index:99998;width:42px;height:42px;border-radius:50%;border:1px solid #d0d5dd;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.15);font-size:20px;cursor:pointer;line-height:1}
+
+.ilc-ck-footerlink{text-align:center;padding:10px 16px 14px;font-size:13px}
+.ilc-ck-footerlink a{color:inherit;text-decoration:underline}

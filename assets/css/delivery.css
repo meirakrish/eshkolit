@@ -1,0 +1,32 @@
+/* Eshkolit — delivery estimate */
+.ilc-delivery {
+	margin: 12px 0 16px;
+	padding: 12px 14px;
+	border: 1px solid #cfe3d0;
+	border-inline-start: 4px solid #2e7d32;
+	border-radius: 6px;
+	background: #f4faf4;
+	font-size: 0.95em;
+	line-height: 1.6;
+	text-align: start;
+}
+
+.ilc-delivery-holiday {
+	color: #8a4b00;
+	font-weight: 600;
+}
+
+/* Eshkolit — closed for Shabbat/holiday banner */
+.ilc-closed-banner {
+	position: fixed;
+	inset-inline: 0;
+	bottom: 0;
+	z-index: 99999;
+	padding: 12px 16px;
+	background: #1e3a5f;
+	color: #fff;
+	text-align: center;
+	font-size: 15px;
+	font-weight: 600;
+	box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.15);
+}

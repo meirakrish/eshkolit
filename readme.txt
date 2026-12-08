@@ -1,0 +1,68 @@
+=== Eshkolit ===
+Contributors: eshkolit
+Tags: woocommerce, israel, hebrew, checkout, shabbat
+Requires at least: 6.4
+Tested up to: 7.1
+Requires PHP: 7.4
+Requires Plugins: woocommerce
+Stable tag: 1.0.0
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+WooCommerce tools for Israeli stores: address autocomplete, phone and ID checks, Shabbat closing, Hebrew search, cancellation form, cookie consent.
+
+== Description ==
+
+Eshkolit (אשכולית) adds the pieces an Israeli WooCommerce store usually has to build by hand. Every part is a module with its own on/off switch, and the settings screen is in Hebrew when your site language is Hebrew.
+
+**Included modules**
+
+* **Israeli addresses** – city and street suggestions at checkout from the official list, with common spellings (ת"א, פ"ת) corrected to the official name.
+* **Israeli phone check** – validates Israeli phone numbers at checkout and saves them in one format.
+* **Israeli ID number check** – an optional or required ID number field with check-digit validation.
+* **Store checklist** – scans the store and lists what is still missing for selling in Israel.
+* **Closing on Shabbat and holidays** – no orders from candle lighting until the end of Shabbat or the holiday, with times for your city and a notice saying when ordering reopens.
+* **Simple store manager** – a clear Hebrew screen on the front of your site for daily work: sales, products, stock, featured products and orders, with a printable packing slip and tracking details.
+* **Cancel transaction (ביטול עסקה)** – a cancellation form with a cancellation window, fee calculation and a log of requests.
+* **Cookie consent** – a cookie banner with a real choice. Analytics and marketing code runs only after the visitor agrees. Google Consent Mode is supported.
+* **Hebrew product search** – product search that understands Hebrew prefixes and plurals.
+
+**Eshkolit Pro (separate add-on)**
+
+Eshkolit Pro is a separate plugin, sold outside WordPress.org. It adds full address validation, Shabbat-aware delivery dates, privacy requests and retention, and more tabs in the store manager (prices, collections, coupons, categories). Everything listed above works without it.
+
+**Good to know**
+
+* This plugin helps you set things up. It is not legal or tax advice and does not by itself make a store compliant with any law. Check the requirements for your business with a professional.
+* Eshkolit does not send your store's or your customers' data to any outside service. The street list is bundled with the plugin.
+
+== Installation ==
+
+1. Make sure WooCommerce is active.
+2. Upload the plugin and activate it, or install it from Plugins → Add New.
+3. Go to WooCommerce → Settings → Eshkolit (אשכולית) and switch on the modules you want.
+
+== Frequently Asked Questions ==
+
+= Does it work with the block checkout? =
+
+The address and phone modules work with the classic checkout and the block checkout.
+
+= Where does the street list come from? =
+
+From the street list published by the Israel Population and Immigration Authority on data.gov.il, bundled in the plugin. See "Third-party data" below.
+
+= What happens to my data if I delete the plugin? =
+
+Eshkolit removes its settings when you delete it. Orders, customers, cancellation requests and privacy records are not deleted.
+
+== Third-party data ==
+
+* Localities and streets: "רשימת רחובות ישראל" (list of streets in Israel), published by the Israel Population and Immigration Authority on the national open data portal, data.gov.il, for free public use. The bundled copy is a snapshot taken in December 2026.
+* District of each locality: the geographic dictionary of the Israel Central Bureau of Statistics (cbs.gov.il).
+* Holiday dates in data/holidays.json are generated from the Hebrew calendar.
+
+== Changelog ==
+
+= 1.0.0 =
+* First public release.

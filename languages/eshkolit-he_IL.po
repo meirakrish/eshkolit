@@ -1,0 +1,1264 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Eshkolit\n"
+"Language: he_IL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Israeli addresses"
+msgstr "כתובות בישראל"
+
+msgid ""
+"City and street suggestions at checkout, from the official data.gov.il list "
+"of localities and streets."
+msgstr ""
+"הצעות לעיר ולרחוב בקופה, מתוך הרשימה הרשמית של יישובים ורחובות "
+"(data.gov.il)."
+
+msgid "City before street"
+msgstr "עיר לפני רחוב"
+
+msgid ""
+"Show the city field above the street field for Israeli addresses, so streets"
+" can be suggested for the chosen city"
+msgstr ""
+"הצגת שדה העיר מעל שדה הרחוב בכתובות בישראל, כדי להציע רחובות של העיר שנבחרה"
+
+msgid "Fix city spellings"
+msgstr "תיקון כתיב של ערים"
+
+msgid ""
+"Save the official city name when the customer types a common variant (ת\"א →"
+" תל אביב - יפו, פ\"ת → פתח תקווה)"
+msgstr ""
+"שמירת השם הרשמי של העיר כשהלקוח מקליד צורה מקובלת אחרת (ת\"א ← תל אביב - "
+"יפו, פ\"ת ← פתח תקווה)"
+
+msgid "No matching city"
+msgstr "לא נמצאה עיר מתאימה"
+
+msgid "No matching street in this city"
+msgstr "לא נמצא רחוב מתאים בעיר הזו"
+
+msgid "Choose a city first to get street suggestions"
+msgstr "יש לבחור קודם עיר כדי לקבל הצעות לרחוב"
+
+msgid "ID number field"
+msgstr "שדה תעודת זהות"
+
+msgid "Optional"
+msgstr "אופציונלי"
+
+msgid "Required"
+msgstr "חובה"
+
+msgid "ID number"
+msgstr "תעודת זהות"
+
+msgid "ID number (optional)"
+msgstr "תעודת זהות (אופציונלי)"
+
+msgid ""
+"The ID number is not valid. Please check the digits, including the check "
+"digit."
+msgstr "מספר תעודת הזהות אינו תקין. כדאי לבדוק את הספרות, כולל ספרת הביקורת."
+
+msgid ""
+"Please enter a valid Israeli phone number, for example 054-1234567 or "
+"03-1234567."
+msgstr "יש להזין מספר טלפון ישראלי תקין, למשל 054-1234567 או 03-1234567."
+
+msgid ""
+"City and street suggestions at checkout from the official list, with common "
+"spellings (ת\"א, פ\"ת) corrected."
+msgstr ""
+"הצעות לעיר ולרחוב בקופה מתוך הרשימה הרשמית, עם תיקון של כתיב נפוץ (ת\"א, "
+"פ\"ת)."
+
+msgid "Israeli store checklist"
+msgstr "בדיקת מוכנות לחנות בישראל"
+
+msgid "Scans the store and lists what is missing for selling in Israel."
+msgstr "סורקת את החנות ומציגה מה חסר כדי למכור בישראל."
+
+msgid "Simple store manager"
+msgstr "ניהול חנות פשוט"
+
+msgid ""
+"A clear Hebrew screen for daily work: prices, stock and featured products."
+msgstr "מסך עברי ברור לעבודה היומיומית: מחירים, מלאי, מוצרים מומלצים והזמנות."
+
+msgid "Order cancellation"
+msgstr "ביטול עסקה"
+
+msgid ""
+"A cancellation form under Israeli consumer law: cancellation window, fee "
+"calculation and a request log."
+msgstr ""
+"טופס ביטול עסקה לפי חוק הגנת הצרכן: חלון זמן לביטול, חישוב דמי ביטול ויומן "
+"בקשות."
+
+msgid "Hebrew emails and PDFs"
+msgstr "מיילים ו-PDF בעברית"
+
+msgid "Fixes right-to-left layout in order emails and invoices."
+msgstr "מתקנת את כיוון הטקסט (מימין לשמאל) במיילים של הזמנות ובחשבוניות."
+
+msgid "Hebrew product search"
+msgstr "חיפוש מוצרים בעברית"
+
+msgid "WhatsApp store manager"
+msgstr "ניהול החנות בוואטסאפ"
+
+msgid ""
+"Run the store from WhatsApp in Hebrew: add products by photo and voice, "
+"handle orders, get alerts."
+msgstr ""
+"ניהול החנות מוואטסאפ בעברית: הוספת מוצרים בתמונה ובהקלטה, טיפול בהזמנות "
+"וקבלת התראות."
+
+msgid "Modules"
+msgstr "מודולים"
+
+msgid "Included"
+msgstr "כלול"
+
+msgid "Online service"
+msgstr "שירות מקוון"
+
+msgid "Eshkolit modules"
+msgstr "המודולים של אשכולית"
+
+msgid "Turn each module on or off. Changes apply after you save."
+msgstr "אפשר להפעיל או לכבות כל מודול. השינויים נכנסים לתוקף אחרי השמירה."
+
+msgid "Service"
+msgstr "שירות"
+
+msgid "Coming soon"
+msgstr "בקרוב"
+
+msgid "Settings"
+msgstr "הגדרות"
+
+msgid "Israeli phone check"
+msgstr "בדיקת טלפון ישראלי"
+
+msgid ""
+"Checks Israeli phone numbers at checkout and saves them in one format "
+"(054-1234567, 03-1234567)."
+msgstr ""
+"בודקת מספרי טלפון ישראליים בקופה ושומרת אותם בפורמט אחיד (054-1234567, "
+"03-1234567)."
+
+msgid ""
+"Adds an Israeli ID number field at checkout, optional or required, with "
+"check-digit validation."
+msgstr "מוסיפה שדה תעודת זהות בקופה, אופציונלי או חובה, עם בדיקת ספרת ביקורת."
+
+msgid ""
+"Optional: customers may leave it empty, but if they fill it in it must be "
+"valid. Required: no order without a valid ID number."
+msgstr ""
+"אופציונלי: הלקוח יכול להשאיר ריק, אבל אם מילא – המספר חייב להיות תקין. חובה:"
+" אי אפשר להזמין בלי תעודת זהות תקינה."
+
+msgid "Israeli ID number check"
+msgstr "בדיקת תעודת זהות ישראלית"
+
+msgid "Store country is Israel"
+msgstr "מדינת החנות היא ישראל"
+
+msgid "The store address is set to %s."
+msgstr "כתובת החנות מוגדרת ל-%s."
+
+msgid "Currency is the shekel (₪)"
+msgstr "המטבע הוא שקל (₪)"
+
+msgid "The store currency is %s."
+msgstr "מטבע החנות הוא %s."
+
+msgid "Site language is Hebrew"
+msgstr "שפת האתר היא עברית"
+
+msgid ""
+"Customers will see WordPress and WooCommerce texts in another language."
+msgstr "הלקוחות יראו את הטקסטים של וורדפרס ו-WooCommerce בשפה אחרת."
+
+msgid "The store sells to Israel"
+msgstr "החנות מוכרת לישראל"
+
+msgid "Israel is not in the list of countries you sell to."
+msgstr "ישראל לא נמצאת ברשימת המדינות שאליהן החנות מוכרת."
+
+msgid "Business address is filled in"
+msgstr "כתובת העסק מולאה"
+
+msgid ""
+"Consumer law requires the business name, address and contact details to be "
+"shown to customers."
+msgstr "חוק הגנת הצרכן מחייב להציג ללקוחות את שם העסק, כתובתו ופרטי התקשרות."
+
+msgid "Prices are shown including VAT"
+msgstr "המחירים מוצגים כולל מע\"מ"
+
+msgid "In Israel, prices shown to consumers must include VAT."
+msgstr "בישראל, מחיר שמוצג לצרכן חייב לכלול מע\"מ."
+
+msgid ""
+"WooCommerce taxes are off, so the prices you enter are the final prices. "
+"Make sure they include VAT."
+msgstr ""
+"המיסים ב-WooCommerce כבויים, כך שהמחירים שמוזנים הם המחירים הסופיים. חשוב "
+"לוודא שהם כוללים מע\"מ."
+
+msgid "Shipping is set up for Israel"
+msgstr "משלוחים מוגדרים לישראל"
+
+msgid ""
+"No shipping zone with an active method covers Israel, so customers cannot "
+"complete an order."
+msgstr ""
+"אין אזור משלוח עם שיטת משלוח פעילה שמכסה את ישראל, ולכן לקוחות לא יכולים "
+"להשלים הזמנה."
+
+msgid "At least one payment method is on"
+msgstr "יש לפחות אמצעי תשלום פעיל אחד"
+
+msgid "Customers have no way to pay."
+msgstr "ללקוחות אין דרך לשלם."
+
+msgid "The site uses HTTPS"
+msgstr "האתר משתמש ב-HTTPS"
+
+msgid ""
+"Without HTTPS, browsers warn customers and payment providers will not work. "
+"(Fine on a local test site.)"
+msgstr ""
+"בלי HTTPS הדפדפן מזהיר את הלקוחות וספקי התשלום לא יעבדו. (באתר בדיקה מקומי "
+"זה תקין.)"
+
+msgid "Israeli addresses module is on"
+msgstr "מודול הכתובות בישראל פעיל"
+
+msgid "Israeli phone check module is on"
+msgstr "מודול בדיקת הטלפון הישראלי פעיל"
+
+msgid "Terms and conditions page"
+msgstr "עמוד תקנון"
+
+msgid "No published terms page is set in WooCommerce."
+msgstr "לא הוגדר ב-WooCommerce עמוד תקנון שפורסם."
+
+msgid "Privacy policy page"
+msgstr "עמוד מדיניות פרטיות"
+
+msgid ""
+"Israeli privacy law (Amendment 13) requires telling customers what personal "
+"data you collect and why."
+msgstr ""
+"חוק הגנת הפרטיות (תיקון 13) מחייב לספר ללקוחות איזה מידע אישי נאסף ולמה."
+
+msgid "Accessibility statement"
+msgstr "הצהרת נגישות"
+
+msgid ""
+"Most Israeli businesses with a website must publish an accessibility "
+"statement. No page with that name was found."
+msgstr ""
+"רוב העסקים בישראל שיש להם אתר חייבים לפרסם הצהרת נגישות. לא נמצא עמוד בשם "
+"הזה."
+
+msgid "Cancellation and returns policy"
+msgstr "מדיניות ביטול והחזרות"
+
+msgid ""
+"Customers have a legal right to cancel online purchases; explain how on a "
+"dedicated page. No page with that name was found."
+msgstr ""
+"ללקוחות יש זכות לפי חוק לבטל רכישה באינטרנט; כדאי להסביר איך בעמוד ייעודי. "
+"לא נמצא עמוד בשם הזה."
+
+msgid "Store basics"
+msgstr "הגדרות בסיס"
+
+msgid "Prices and VAT"
+msgstr "מחירים ומע\"מ"
+
+msgid "Checkout"
+msgstr "קופה"
+
+msgid "Legal pages"
+msgstr "עמודים משפטיים"
+
+msgid "OK"
+msgstr "תקין"
+
+msgid "Recommended"
+msgstr "מומלץ"
+
+msgid "Must fix"
+msgstr "חובה לתקן"
+
+msgid ""
+"This list is a practical guide, not legal advice. For legal requirements, "
+"check with a lawyer or accountant."
+msgstr ""
+"הרשימה היא מדריך מעשי ולא ייעוץ משפטי. לגבי דרישות החוק כדאי להתייעץ עם עורך"
+" דין או רואה חשבון."
+
+msgid "Fix"
+msgstr "לתיקון"
+
+msgid "Eshkolit — Israeli store checklist"
+msgstr "אשכולית – בדיקת מוכנות לחנות בישראל"
+
+msgid "All checks passed. Your store is ready for Israeli customers."
+msgstr "כל הבדיקות עברו. החנות מוכנה ללקוחות בישראל."
+
+msgid "And %d more."
+msgstr "ועוד %d."
+
+msgid "See the full checklist"
+msgstr "לרשימה המלאה"
+
+msgid ""
+"Product search that understands Hebrew prefixes and plurals: \"השוקולד\", "
+"\"בחלב\" and \"עוגיה\" find the right products."
+msgstr ""
+"חיפוש מוצרים שמבין אותיות שימוש וצורות רבים: \"השוקולד\", \"בחלב\" "
+"ו\"עוגיה\" מוצאים את המוצרים הנכונים."
+
+#, php-format
+msgid "VAT rate for Israel is %s%%"
+msgstr "שיעור המע\"מ לישראל הוא %s%%"
+
+#, php-format
+msgid ""
+"Taxes are on, but there is no standard tax rate for Israel, so no VAT is "
+"calculated."
+msgstr "המיסים מופעלים, אבל לא הוגדר שיעור מס רגיל לישראל, ולכן לא מחושב מע\"מ."
+
+#, php-format
+msgid "The standard tax rate for Israel is set to %s%%."
+msgstr "שיעור המס הרגיל לישראל מוגדר ל-%s%%."
+
+msgid "day %s"
+msgstr "יום %s"
+
+msgid "today"
+msgstr "היום"
+
+msgid "Closing on Shabbat and holidays"
+msgstr "סגירת הזמנות בשבת וחג"
+
+msgid ""
+"No orders from candle lighting until the end of Shabbat or the holiday, with"
+" times for your city and a notice saying when ordering reopens."
+msgstr ""
+"אין הזמנות מכניסת שבת או חג ועד צאתם, לפי הזמנים של העיר שלכם, עם הודעה "
+"ללקוחות מתי אפשר להזמין שוב."
+
+msgid ""
+"From candle lighting until the end of Shabbat or the holiday, customers "
+"cannot add products to the cart or place orders, and a notice says when "
+"ordering reopens."
+msgstr ""
+"מהדלקת נרות ועד צאת השבת או החג, לקוחות לא יכולים להוסיף מוצרים לעגלה או "
+"להזמין, ומוצגת הודעה מתי אפשר להזמין שוב."
+
+msgid "City for Shabbat times"
+msgstr "עיר לזמני שבת"
+
+msgid ""
+"The nearest city to your business. Sunset is calculated for its location."
+msgstr "העיר הקרובה לעסק. שעת השקיעה מחושבת לפי המיקום שלה."
+
+msgid "Close before sunset (minutes)"
+msgstr "סגירה לפני השקיעה (דקות)"
+
+msgid ""
+"Candle lighting. Leave empty for the city custom: Jerusalem 40, Haifa 30, "
+"elsewhere 18."
+msgstr ""
+"הדלקת נרות. להשאיר ריק לפי מנהג העיר: ירושלים 40, חיפה 30, ושאר הארץ 18."
+
+msgid "Reopen after sunset (minutes)"
+msgstr "פתיחה מחדש אחרי השקיעה (דקות)"
+
+msgid ""
+"End of Shabbat or the holiday. 40 minutes after sunset is a common, safe "
+"choice."
+msgstr "צאת השבת או החג. 40 דקות אחרי השקיעה הוא בחירה מקובלת ובטוחה."
+
+msgid "Close on holidays too"
+msgstr "סגירה גם בחגים"
+
+msgid ""
+"Rosh Hashana, Yom Kippur, Sukkot, Shemini Atzeret, Pesach (first and seventh"
+" day), Shavuot"
+msgstr "ראש השנה, יום כיפור, סוכות, שמיני עצרת, פסח (ראשון ושביעי), שבועות"
+
+msgid "Upcoming closures"
+msgstr "הסגירות הקרובות"
+
+msgid "The store is closed for %1$s. Ordering reopens on %2$s."
+msgstr "החנות סגורה לרגל %1$s. אפשר להזמין שוב ב%2$s."
+
+msgid ""
+"A cancellation form for online purchases, as the Israeli Consumer Protection"
+" Law requires. Customers can cancel within the window and you get a log of "
+"every request."
+msgstr ""
+"טופס ביטול עסקה לרכישות אונליין, כנדרש בחוק הגנת הצרכן. לקוחות יכולים לבטל "
+"בתוך תקופת הביטול, ואצלך נשמר יומן של כל בקשה."
+
+msgid "Cancellation window (days)"
+msgstr "תקופת הביטול (ימים)"
+
+msgid "The law gives 14 days from receiving the product."
+msgstr "החוק קובע 14 ימים מקבלת המוצר."
+
+msgid "Window starts from"
+msgstr "תחילת התקופה"
+
+msgid ""
+"When the order is marked \"Completed\" is the closest to the delivery date. "
+"If it was never completed, the order date is used."
+msgstr ""
+"מועד סימון ההזמנה כ\"הושלמה\" הוא הקרוב ביותר למועד המסירה. אם ההזמנה לא "
+"סומנה כך, נלקח תאריך ההזמנה."
+
+msgid "Order completed (delivery)"
+msgstr "השלמת ההזמנה (מסירה)"
+
+msgid "Order date"
+msgstr "תאריך ההזמנה"
+
+msgid "Requests after the window"
+msgstr "בקשות אחרי תום התקופה"
+
+msgid ""
+"The window is longer for new immigrants, people with disabilities and "
+"customers aged 65+ (up to 4 months after a conversation with the store). "
+"\"Mark as late\" accepts the request and marks it so you can decide."
+msgstr ""
+"לעולים חדשים, אנשים עם מוגבלות ובני 65 ומעלה התקופה ארוכה יותר (עד 4 חודשים "
+"אחרי שיחה עם העסק). \"סימון כמאוחרת\" מקבל את הבקשה ומסמן אותה כדי שתחליטו."
+
+msgid "Accept and mark as late"
+msgstr "לקבל ולסמן כמאוחרת"
+
+msgid "Do not accept"
+msgstr "לא לקבל"
+
+msgid "Cancellation fee"
+msgstr "דמי ביטול"
+
+msgid ""
+"Charge the legal maximum: 5% of the cancelled products or ₪100, whichever is"
+" lower. You can waive it per request, for example for a defective product."
+msgstr ""
+"גביית המקסימום המותר בחוק: 5% משווי המוצרים שבוטלו או 100 ₪, הנמוך מביניהם. "
+"אפשר לוותר עליהם בכל בקשה, למשל במוצר פגום."
+
+msgid "Send notices to"
+msgstr "שליחת הודעות אל"
+
+msgid "Email address that gets a message for every new request."
+msgstr "כתובת האימייל שמקבלת הודעה על כל בקשה חדשה."
+
+msgid "Cancellation page"
+msgstr "עמוד הביטול"
+
+msgid ""
+"The page with the form (shortcode [eshkolit_cancel_form]). It is created for"
+" you when the module is switched on."
+msgstr ""
+"העמוד עם הטופס (קוד קצר [eshkolit_cancel_form]). הוא נוצר אוטומטית כשהמודול "
+"מופעל."
+
+msgid "Cancellation requests"
+msgstr "בקשות ביטול"
+
+msgid "Cancellation request"
+msgstr "בקשת ביטול"
+
+msgid "Search requests"
+msgstr "חיפוש בקשות"
+
+msgid "No cancellation requests yet."
+msgstr "עדיין אין בקשות ביטול."
+
+msgid "New"
+msgstr "חדשה"
+
+msgid "Approved"
+msgstr "אושרה"
+
+msgid "Refunded"
+msgstr "הוחזר כסף"
+
+msgid "Rejected"
+msgstr "נדחתה"
+
+msgid ""
+"You can cancel an online purchase within %d days of receiving the product. "
+"Fill in the form below with your order number and email. If a cancellation "
+"fee applies, it will not exceed 5%% of the price of the cancelled products "
+"or ₪100, whichever is lower. The refund is made within 14 days of your "
+"notice."
+msgstr ""
+"אפשר לבטל רכישה אונליין תוך %d ימים מקבלת המוצר. מלאו את הטופס עם מספר "
+"ההזמנה והאימייל. אם יחולו דמי ביטול, הם לא יעלו על 5%% ממחיר המוצרים שבוטלו "
+"או על 100 ₪, הנמוך מביניהם. ההחזר הכספי יבוצע תוך 14 ימים מההודעה על הביטול."
+
+msgid "Cancel transaction"
+msgstr "ביטול עסקה"
+
+msgid "Cancel transaction (ביטול עסקה)"
+msgstr "ביטול עסקה"
+
+msgid "Your cancellation request was received."
+msgstr "בקשת הביטול שלך התקבלה."
+
+msgid "Request number: %d. A confirmation was sent to your email."
+msgstr "מספר בקשה: %d. אישור נשלח לאימייל שלך."
+
+msgid "Order #%d"
+msgstr "הזמנה מס' %d"
+
+msgid "The cancellation window for this order ended on %s."
+msgstr "תקופת הביטול של ההזמנה הסתיימה ב-%s."
+
+msgid "The form has expired. Please try again."
+msgstr "תוקף הטופס פג. נא לנסות שוב."
+
+msgid "Something went wrong. Please try again."
+msgstr "משהו השתבש. נא לנסות שוב."
+
+msgid "We could not find an order with this number and email."
+msgstr "לא מצאנו הזמנה עם המספר והאימייל האלה."
+
+msgid "The cancellation window for this order has ended."
+msgstr "תקופת הביטול של ההזמנה הסתיימה."
+
+msgid "Choose at least one product to cancel."
+msgstr "יש לבחור לפחות מוצר אחד לביטול."
+
+msgid "Order #%s"
+msgstr "הזמנה מס' %s"
+
+msgid "Cancellation request #%d received from the customer."
+msgstr "התקבלה מהלקוח בקשת ביטול מס' %d."
+
+msgid "(After the cancellation window.)"
+msgstr "(אחרי תום תקופת הביטול.)"
+
+msgid "Your cancellation request #%d was received."
+msgstr "בקשת הביטול שלך מס' %d התקבלה."
+
+msgid "Order #%s — products to cancel:"
+msgstr "הזמנה מס' %s — מוצרים לביטול:"
+
+msgid "Value of the products: %s"
+msgstr "שווי המוצרים: %s"
+
+msgid "A cancellation fee of up to %s may be deducted from the refund."
+msgstr "ייתכן שינוכו מההחזר דמי ביטול של עד %s."
+
+msgid ""
+"We will get back to you shortly. If the cancellation is approved, the refund"
+" is made within 14 days of your notice."
+msgstr ""
+"נחזור אליך בהקדם. אם הביטול יאושר, ההחזר הכספי יבוצע תוך 14 ימים מההודעה על "
+"הביטול."
+
+msgid "%1$s — cancellation request #%2$d"
+msgstr "%1$s — בקשת ביטול מס' %2$d"
+
+msgid "New cancellation request #%1$d for order #%2$s."
+msgstr "בקשת ביטול חדשה מס' %1$d להזמנה מס' %2$s."
+
+msgid "After the cancellation window."
+msgstr "אחרי תום תקופת הביטול."
+
+msgid "Value: %1$s. Fee: %2$s."
+msgstr "שווי: %1$s. דמי ביטול: %2$s."
+
+msgid "Reason:"
+msgstr "סיבה:"
+
+msgid "Open the request"
+msgstr "פתיחת הבקשה"
+
+msgid "New cancellation request #%d"
+msgstr "בקשת ביטול חדשה מס' %d"
+
+msgid "Request"
+msgstr "בקשה"
+
+msgid "Customer"
+msgstr "לקוח"
+
+msgid "Status"
+msgstr "סטטוס"
+
+msgid "Value / fee"
+msgstr "שווי / דמי ביטול"
+
+msgid "Refund by"
+msgstr "להחזיר עד"
+
+msgid "Date"
+msgstr "תאריך"
+
+msgid "late"
+msgstr "מאוחרת"
+
+msgid "Request details"
+msgstr "פרטי הבקשה"
+
+msgid "Order"
+msgstr "הזמנה"
+
+msgid "Cancellation window"
+msgstr "תקופת הביטול"
+
+msgid "The request came after the window."
+msgstr "הבקשה הגיעה אחרי תום התקופה."
+
+msgid "Products"
+msgstr "מוצרים"
+
+msgid "Reason"
+msgstr "סיבה"
+
+msgid "Value of the products"
+msgstr "שווי המוצרים"
+
+msgid "Set 0 to waive it, for example for a defective product."
+msgstr "0 מבטל את דמי הביטול, למשל במוצר פגום."
+
+msgid "Internal note"
+msgstr "הערה פנימית"
+
+msgid "Record a refund on the order?"
+msgstr "לתעד זיכוי בהזמנה?"
+
+msgid "Record refund of %s on the order"
+msgstr "תיעוד זיכוי של %s בהזמנה"
+
+msgid ""
+"This records the refund in WooCommerce and updates the stock. It does not "
+"move money: refund the payment with your payment provider."
+msgstr ""
+"הפעולה מתעדת את הזיכוי ב-WooCommerce ומעדכנת מלאי. היא לא מחזירה כסף: את "
+"התשלום יש להחזיר דרך חברת הסליקה."
+
+msgid "Cancellation request #%1$d: status changed to \"%2$s\"."
+msgstr "בקשת ביטול מס' %1$d: הסטטוס שונה ל\"%2$s\"."
+
+msgid "Not allowed."
+msgstr "אין הרשאה."
+
+msgid "Cancellation request #%d"
+msgstr "בקשת ביטול מס' %d"
+
+msgid "Cancellation request #%1$d: refund of %2$s recorded."
+msgstr "בקשת ביטול מס' %1$d: תועד זיכוי של %2$s."
+
+msgid "The refund was recorded on the order."
+msgstr "הזיכוי תועד בהזמנה."
+
+msgid "Nothing left to refund on this order."
+msgstr "אין מה לזכות בהזמנה זו."
+
+msgid "The order of this request no longer exists."
+msgstr "ההזמנה של הבקשה כבר לא קיימת."
+
+msgid "WooCommerce could not record the refund."
+msgstr "WooCommerce לא הצליח לתעד את הזיכוי."
+
+msgid "Order number"
+msgstr "מספר הזמנה"
+
+msgid "Email used for the order"
+msgstr "האימייל שבו בוצעה ההזמנה"
+
+msgid "Continue"
+msgstr "המשך"
+
+msgid "Products to cancel"
+msgstr "מוצרים לביטול"
+
+msgid "Reason (optional)"
+msgstr "סיבה (לא חובה)"
+
+msgid ""
+"A cancellation fee of up to 5% of the cancelled products, not more than "
+"₪100, may be charged."
+msgstr "ייתכנו דמי ביטול של עד 5% משווי המוצרים שבוטלו, ולא יותר מ-100 ₪."
+
+msgid "Send cancellation request"
+msgstr "שליחת בקשת ביטול"
+
+msgid ""
+"You can still send a request. The store will review it, and a longer window "
+"applies to new immigrants, people with disabilities and customers aged 65 "
+"and over."
+msgstr ""
+"אפשר עדיין לשלוח בקשה. העסק יבדוק אותה, ולעולים חדשים, אנשים עם מוגבלות ובני"
+" 65 ומעלה חלה תקופה ארוכה יותר."
+
+msgid ""
+"A clear screen on the front of the site for daily work: prices, stock, "
+"featured products and orders. Open it from the page below."
+msgstr ""
+"מסך ברור בחזית האתר לעבודה היומיומית: מחירים, מלאי, מוצרים מובילים והזמנות. "
+"נפתח מהעמוד שלהלן."
+
+msgid "Who can use it"
+msgstr "מי יכול להשתמש"
+
+msgid "Administrators and shop managers"
+msgstr "מנהלים ומנהלי חנות"
+
+msgid "Administrators only"
+msgstr "מנהלים בלבד"
+
+msgid "Products per page"
+msgstr "מוצרים בעמוד"
+
+msgid "Manager page"
+msgstr "עמוד הניהול"
+
+msgid ""
+"The page with the manager (shortcode [eshkolit_manager]). It is created for "
+"you when the module is switched on. Search engines are told not to index it."
+msgstr ""
+"העמוד עם מסך הניהול (קוד קצר [eshkolit_manager]). הוא נוצר אוטומטית כשהמודול"
+" מופעל. מנועי חיפוש מתבקשים לא לאנדקס אותו."
+
+msgid "Orders"
+msgstr "הזמנות"
+
+msgid "Search by name or SKU"
+msgstr "חיפוש לפי שם או מק\"ט"
+
+msgid "All"
+msgstr "הכל"
+
+msgid "Featured"
+msgstr "מומלצים"
+
+msgid "On sale"
+msgstr "במבצע"
+
+msgid "Out of stock"
+msgstr "אזל מהמלאי"
+
+msgid "Hidden"
+msgstr "מוסתרים"
+
+msgid "Price"
+msgstr "מחיר"
+
+msgid "Sale price"
+msgstr "מחיר מבצע"
+
+msgid "Stock"
+msgstr "מלאי"
+
+msgid "In stock"
+msgstr "במלאי"
+
+msgid "On backorder"
+msgstr "בהזמנה מראש"
+
+msgid "Visible in the store"
+msgstr "מוצג בחנות"
+
+msgid "Featured product"
+msgstr "מוצר מומלץ"
+
+msgid "Full editor"
+msgstr "עורך מלא"
+
+msgid "Saved"
+msgstr "נשמר"
+
+msgid "Saving…"
+msgstr "שומר…"
+
+msgid "Could not save"
+msgstr "לא ניתן לשמור"
+
+msgid "Nothing found."
+msgstr "לא נמצא כלום."
+
+msgid "Loading…"
+msgstr "טוען…"
+
+msgid "Show more"
+msgstr "הצג עוד"
+
+msgid "items"
+msgstr "פריטים"
+
+msgid "Open order"
+msgstr "פתיחת הזמנה"
+
+msgid "Enter a valid price."
+msgstr "יש להזין מחיר תקין."
+
+msgid "The sale price must be lower than the price."
+msgstr "מחיר המבצע חייב להיות נמוך מהמחיר."
+
+msgid "To handle"
+msgstr "לטיפול"
+
+msgid "Processing"
+msgstr "בטיפול"
+
+msgid "On hold"
+msgstr "בהמתנה"
+
+msgid "Completed"
+msgstr "הושלמה"
+
+msgid "Cancelled"
+msgstr "בוטלה"
+
+msgid "Log in to manage the store."
+msgstr "יש להתחבר כדי לנהל את החנות."
+
+msgid "Log in"
+msgstr "התחברות"
+
+msgid "You do not have permission to manage this store."
+msgstr "אין לך הרשאה לנהל את החנות."
+
+msgid "The manager needs JavaScript."
+msgstr "מסך הניהול דורש JavaScript."
+
+msgid "Product not found."
+msgstr "המוצר לא נמצא."
+
+msgid "Edit variable products in the full editor."
+msgstr "את המוצרים עם וריאציות יש לערוך בעורך המלא."
+
+msgid "Changed from the store manager."
+msgstr "שונה ממסך ניהול החנות."
+
+msgid ""
+"The page \"%s\" exists, but no link to it was found on the home page. Add it"
+" to the menu or the footer so customers can reach it."
+msgstr ""
+"הדף \"%s\" קיים, אבל לא נמצא קישור אליו בעמוד הבית. הוסיפו אותו לתפריט או "
+"לכותרת התחתונה כדי שהלקוחות יגיעו אליו."
+
+msgid "Cookie consent"
+msgstr "הסכמה לעוגיות"
+
+msgid ""
+"A cookie banner for Israeli stores. Visitors choose what to allow, and your "
+"analytics and marketing code runs only after they agree."
+msgstr ""
+"באנר עוגיות לחנויות בישראל. המבקרים בוחרים מה לאפשר, וקוד הסטטיסטיקה והשיווק"
+" שלכם רץ רק אחרי שהסכימו."
+
+msgid "Banner text"
+msgstr "טקסט הבאנר"
+
+msgid ""
+"Leave empty to use the default text. A link to your privacy policy is added "
+"automatically."
+msgstr ""
+"אפשר להשאיר ריק לטקסט ברירת המחדל. קישור למדיניות הפרטיות מתווסף אוטומטית."
+
+msgid "Analytics code"
+msgstr "קוד סטטיסטיקה"
+
+msgid ""
+"Paste your analytics snippet here (for example Google Analytics). It is "
+"loaded only after the visitor allows statistics. Do not also add it "
+"elsewhere on the site."
+msgstr ""
+"הדביקו כאן את קוד הסטטיסטיקה (למשל Google Analytics). הוא נטען רק אחרי "
+"שהמבקר אישר סטטיסטיקה. אין להוסיף אותו גם במקום אחר באתר."
+
+msgid "Marketing code"
+msgstr "קוד שיווק"
+
+msgid ""
+"Snippets for ads and social pixels (for example Meta, TikTok). Loaded only "
+"after the visitor allows marketing."
+msgstr ""
+"קודים של פרסום ופיקסלים של רשתות חברתיות (למשל Meta, TikTok). נטענים רק אחרי"
+" שהמבקר אישר שיווק."
+
+msgid "Google Consent Mode"
+msgstr "Google Consent Mode"
+
+msgid ""
+"Tell Google tags what the visitor chose (Consent Mode v2). Needed if you use"
+" Google Tag Manager or Google Ads."
+msgstr ""
+"מעביר לתגיות של Google את בחירת המבקר (Consent Mode v2). נדרש אם משתמשים "
+"ב-Google Tag Manager או ב-Google Ads."
+
+msgid "Remember the choice (days)"
+msgstr "שמירת הבחירה (ימים)"
+
+msgid ""
+"We use necessary cookies to run the site. Statistics and marketing cookies "
+"are used only if you agree. You can change your choice at any time."
+msgstr ""
+"אנחנו משתמשים בעוגיות הכרחיות להפעלת האתר. עוגיות סטטיסטיקה ושיווק יופעלו רק"
+" אם תסכימו. אפשר לשנות את הבחירה בכל עת."
+
+msgid "Cookies on this site"
+msgstr "עוגיות באתר"
+
+msgid "Accept all"
+msgstr "אישור הכל"
+
+msgid "Reject non-essential"
+msgstr "דחיית עוגיות לא הכרחיות"
+
+msgid "Customize"
+msgstr "התאמה אישית"
+
+msgid "Save my choice"
+msgstr "שמירת הבחירה"
+
+msgid "Privacy policy"
+msgstr "מדיניות פרטיות"
+
+msgid "Necessary"
+msgstr "הכרחיות"
+
+msgid "Needed for the cart, checkout and login. Always on."
+msgstr "נדרשות לעגלה, לקופה ולהתחברות. תמיד פעילות."
+
+msgid "Statistics"
+msgstr "סטטיסטיקה"
+
+msgid "Help us understand how the site is used."
+msgstr "עוזרות לנו להבין איך משתמשים באתר."
+
+msgid "Marketing"
+msgstr "שיווק"
+
+msgid "Ads and social media measurement."
+msgstr "פרסום ומדידה ברשתות חברתיות."
+
+msgid "Cookie settings"
+msgstr "הגדרות עוגיות"
+
+msgid ""
+"A cookie banner with a real choice. Analytics and marketing code runs only "
+"after the visitor agrees; Google Consent Mode is supported."
+msgstr ""
+"באנר עוגיות עם בחירה אמיתית. קוד סטטיסטיקה ושיווק רץ רק אחרי הסכמת המבקר; "
+"נתמך Google Consent Mode."
+
+msgid ""
+"The site loads tracking tools (%s) but no cookie consent tool was found. "
+"Under the Israeli privacy law, visitors should be told and asked before they"
+" are tracked. Turn on the cookie consent module, or use another consent "
+"plugin."
+msgstr ""
+"האתר טוען כלי מעקב (%s) אבל לא נמצא כלי להסכמה לעוגיות. לפי חוק הגנת "
+"הפרטיות, יש ליידע את המבקרים ולבקש את הסכמתם לפני מעקב. הפעילו את מודול "
+"ההסכמה לעוגיות, או השתמשו בתוסף הסכמה אחר."
+
+#: includes/modules/class-eshkolit-manager.php:0
+msgid "Categories"
+msgstr "קטגוריות"
+
+#: includes/modules/class-eshkolit-manager.php:0
+msgid "All categories"
+msgstr "כל הקטגוריות"
+
+#: includes/modules/class-eshkolit-manager.php:0
+msgid "No category yet. Choose one so customers can find this product."
+msgstr "אין קטגוריה. בחרו קטגוריה כדי שלקוחות ימצאו את המוצר."
+
+#: includes/modules/class-eshkolit-manager.php:0
+msgid "Choose categories"
+msgstr "בחירת קטגוריות"
+
+#: includes/modules/class-eshkolit-manager.php:0
+msgid "Close"
+msgstr "סגירה"
+
+#: includes/modules/class-eshkolit-manager.php:0
+msgid "products"
+msgstr "מוצרים"
+
+#: includes/modules/class-eshkolit-manager.php:0
+msgid "Add"
+msgstr "הוספה"
+
+#: includes/modules/class-eshkolit-manager.php:0
+msgid "Last 7 days"
+msgstr "7 הימים האחרונים"
+
+#: includes/modules/class-eshkolit-manager.php:0
+msgid "Last 30 days"
+msgstr "30 הימים האחרונים"
+
+#: includes/modules/class-eshkolit-manager.php:0
+msgid "sold"
+msgstr "נמכרו"
+
+#: includes/modules/class-eshkolit-manager.php:0
+msgid "Hide sold-out products from the shop"
+msgstr "הסתרת מוצרים שאזלו מהחנות"
+
+#: includes/modules/class-eshkolit-manager.php:0
+msgid "Products marked \"keep visible\" stay in the shop."
+msgstr "מוצרים שסומנו \"להשאיר גלוי\" נשארים בחנות."
+
+#: includes/modules/class-eshkolit-manager.php:0
+msgid "Keep visible when sold out"
+msgstr "להשאיר גלוי גם כשאזל"
+
+#: includes/modules/class-eshkolit-manager.php:0
+msgid "Sold out, hidden from the shop"
+msgstr "אזל, מוסתר מהחנות"
+
+#: includes/modules/class-eshkolit-manager.php:0
+msgid "Details"
+msgstr "פרטים"
+
+#: includes/modules/class-eshkolit-manager.php:0
+msgid "Ship to"
+msgstr "כתובת למשלוח"
+
+#: includes/modules/class-eshkolit-manager.php:0
+msgid "Shipping method"
+msgstr "שיטת משלוח"
+
+#: includes/modules/class-eshkolit-manager.php:0
+msgid "Payment"
+msgstr "תשלום"
+
+#: includes/modules/class-eshkolit-manager.php:0
+msgid "Note from the customer"
+msgstr "הערה מהלקוח"
+
+#: includes/modules/class-eshkolit-manager.php:0
+msgid "Items"
+msgstr "פריטים"
+
+#: includes/modules/class-eshkolit-manager.php:0
+msgid "Tracking and shipping"
+msgstr "משלוח ומעקב"
+
+#: includes/modules/class-eshkolit-manager.php:0
+msgid "Carrier"
+msgstr "חברת שילוח"
+
+#: includes/modules/class-eshkolit-manager.php:0
+msgid "Tracking number"
+msgstr "מספר מעקב"
+
+#: includes/modules/class-eshkolit-manager.php:0
+msgid "Tracking link (optional)"
+msgstr "קישור למעקב (לא חובה)"
+
+#: includes/modules/class-eshkolit-manager.php:0
+msgid "Save and mark as shipped"
+msgstr "שמירה וסימון כנשלח"
+
+#: includes/modules/class-eshkolit-manager.php:0
+msgid "Save and notify the customer"
+msgstr "שמירה ועדכון הלקוח"
+
+#: includes/modules/class-eshkolit-manager.php:0
+msgid "Notes"
+msgstr "הערות"
+
+#: includes/modules/class-eshkolit-manager.php:0
+msgid "Add a note"
+msgstr "הוספת הערה"
+
+#: includes/modules/class-eshkolit-manager.php:0
+msgid "Send to the customer"
+msgstr "לשלוח ללקוח"
+
+#: includes/modules/class-eshkolit-manager.php:0
+msgid "Print packing slip"
+msgstr "הדפסת תעודת משלוח"
+
+#: includes/modules/class-eshkolit-manager.php:0
+msgid "Marked as shipped"
+msgstr "סומן כנשלח"
+
+#: includes/modules/class-eshkolit-manager.php:0
+msgid "Shipping"
+msgstr "משלוח"
+
+#: includes/modules/class-eshkolit-manager.php:0
+msgid "Discount"
+msgstr "הנחה"
+
+#: includes/modules/class-eshkolit-manager.php:0
+msgid "Total"
+msgstr "סה\"כ"
+
+#: includes/modules/class-eshkolit-manager.php:0
+msgid "Enter a tracking number."
+msgstr "יש להזין מספר מעקב."
+
+#: includes/modules/class-eshkolit-manager.php:0
+msgid "Marked as shipped from the store manager."
+msgstr "סומן כנשלח מניהול החנות."
+
+#: includes/modules/class-eshkolit-manager.php:0
+msgid "Your order is on its way. Carrier: %1$s. Tracking number: %2$s."
+msgstr "ההזמנה שלכם בדרך. חברת שילוח: %1$s. מספר מעקב: %2$s."
+
+#: includes/modules/class-eshkolit-manager.php:0
+msgid "Shipping details"
+msgstr "פרטי המשלוח"
+
+#: includes/modules/class-eshkolit-manager.php:0
+msgid "Track your package"
+msgstr "מעקב אחר החבילה"
+
+#: includes/modules/class-eshkolit-manager.php:0
+msgid "Packing slip #%s"
+msgstr "תעודת משלוח להזמנה #%s"
+
+#: includes/modules/class-eshkolit-manager.php:0
+msgid "Quantity"
+msgstr "כמות"
+
+#: includes/modules/class-eshkolit-manager.php:0
+msgid "Not found."
+msgstr "לא נמצא."
+
+msgid "Sales"
+msgstr "מכירות"
+
+msgid "Today"
+msgstr "היום"
+
+msgid "This month"
+msgstr "החודש"
+
+msgid "Revenue"
+msgstr "הכנסות"
+
+msgid "Average order"
+msgstr "הזמנה ממוצעת"
+
+msgid "Items sold"
+msgstr "פריטים שנמכרו"
+
+msgid "vs. previous period"
+msgstr "לעומת התקופה הקודמת"
+
+msgid "Top products"
+msgstr "מוצרים מובילים"
+
+msgid "No sales in this period."
+msgstr "אין מכירות בתקופה הזו."
+
+msgid "Paid orders (processing and completed), minus refunds."
+msgstr "הזמנות ששולמו (בטיפול והושלמו), בניכוי החזרים."
+
+msgid "in stock"
+msgstr "במלאי"
+
+msgid "Sold out"
+msgstr "אזל"
+
+msgid "Accessibility tool"
+msgstr "כלי נגישות"
+
+msgid ""
+"No accessibility tool found. A statement page is required, and a toolbar can"
+" help visitors, but it does not replace an accessible site."
+msgstr ""
+"לא נמצא כלי נגישות. נדרש דף הצהרת נגישות, ותפריט נגישות יכול לעזור לגולשים, "
+"אבל הוא לא מחליף אתר נגיש."
+
+msgid "days"
+msgstr "ימים"
+
+msgid "Where visitors can change their choice"
+msgstr "איפה אפשר לשנות את הבחירה"
+
+msgid ""
+"A visitor can always reopen the choices. You can also place the shortcode "
+"[eshkolit_cookie_settings], or a menu link to #ilc-cookies, wherever you "
+"like."
+msgstr ""
+"גולש יכול תמיד לפתוח מחדש את האפשרויות. אפשר גם להוסיף את הקוד "
+"[eshkolit_cookie_settings], או קישור בתפריט אל #ilc-cookies, בכל מקום."
+
+msgid "A link at the bottom of every page"
+msgstr "קישור בתחתית כל עמוד"
+
+msgid "A small floating button"
+msgstr "כפתור צף קטן"
+
+msgid "Nowhere, I will place it myself"
+msgstr "בשום מקום, אמקם אותו בעצמי"
+
+msgid "Choose an order from the list."
+msgstr "בחרו הזמנה מהרשימה"
+
+msgid "Back to the list"
+msgstr "חזרה לרשימה"
+
+msgid "Order status"
+msgstr "סטטוס הזמנה"
+
+msgid "Notes and history"
+msgstr "הערות והיסטוריה"
+
+msgid "Store emails are being sent"
+msgstr "מיילים מהחנות נשלחים"
+
+msgid ""
+"The last email could not be sent (%s). Customers may not receive order "
+"confirmations. An SMTP plugin usually fixes this."
+msgstr ""
+"המייל האחרון לא נשלח (%s). ייתכן שלקוחות לא מקבלים אישורי הזמנה. בדרך כלל "
+"תוסף SMTP פותר את זה."
+
+msgid ""
+"No email has been sent from this site yet, so it is not known whether email "
+"works. Place a test order and check that you receive the confirmation."
+msgstr ""
+"עדיין לא נשלח מייל מהאתר, ולכן לא ידוע אם המייל עובד. בצעו הזמנת ניסיון "
+"ובדקו שהגיע אליכם אישור."
+
+msgid "Now"
+msgstr "עכשיו"
+
+#: includes/class-eshkolit-settings.php
+msgid "Eshkolit"
+msgstr "אשכולית"
+
+msgid ""
+"Eshkolit Pro, a separate add-on, adds full address validation, Shabbat-aware"
+" delivery dates, privacy requests and more tabs in the store manager."
+msgstr ""
+"Eshkolit Pro, תוסף נפרד, מוסיף בדיקת כתובת מלאה, מועדי משלוח לפי שבת וחגים, "
+"בקשות פרטיות ולשוניות נוספות בניהול החנות."
+
+msgid "Learn more"
+msgstr "למידע נוסף"
+
+msgid "Dismiss"
+msgstr "סגירה"

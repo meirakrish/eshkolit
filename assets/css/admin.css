@@ -1,0 +1,219 @@
+/* Eshkolit — modules page */
+.ilc-group {
+	margin: 24px 0 10px;
+	font-size: 15px;
+}
+
+.ilc-cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+	gap: 14px;
+	max-width: 1200px;
+}
+
+.ilc-card {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	padding: 16px 18px;
+	display: flex;
+	flex-direction: column;
+}
+
+.ilc-card.is-soon {
+	background: #f6f7f7;
+	color: #646970;
+}
+
+.ilc-card-head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 10px;
+}
+
+.ilc-card h4 {
+	margin: 0;
+	font-size: 14px;
+	color: #1d2327;
+}
+
+.ilc-card.is-soon h4 {
+	color: #50575e;
+}
+
+.ilc-card p {
+	margin: 8px 0 12px;
+	flex: 1;
+}
+
+.ilc-card-link {
+	align-self: flex-start;
+	text-decoration: none;
+	font-weight: 600;
+}
+
+.ilc-badges {
+	display: flex;
+	gap: 6px;
+	flex-shrink: 0;
+}
+
+.ilc-badge {
+	font-size: 11px;
+	line-height: 1;
+	padding: 4px 7px;
+	border-radius: 10px;
+	background: #e0e0e0;
+	color: #50575e;
+	white-space: nowrap;
+}
+
+.ilc-badge-pro {
+	background: #2271b1;
+	color: #fff;
+}
+
+/* On/off switch */
+.ilc-switch {
+	position: relative;
+	display: inline-block;
+	width: 38px;
+	height: 22px;
+	flex-shrink: 0;
+}
+
+.ilc-switch input {
+	opacity: 0;
+	width: 0;
+	height: 0;
+	position: absolute;
+}
+
+.ilc-switch span {
+	position: absolute;
+	inset: 0;
+	background: #c3c4c7;
+	border-radius: 22px;
+	cursor: pointer;
+	transition: background 0.15s;
+}
+
+.ilc-switch span::before {
+	content: "";
+	position: absolute;
+	width: 16px;
+	height: 16px;
+	top: 3px;
+	inset-inline-start: 3px;
+	background: #fff;
+	border-radius: 50%;
+	transition: transform 0.15s;
+}
+
+.ilc-switch input:checked + span {
+	background: #2271b1;
+}
+
+.ilc-switch input:checked + span::before {
+	transform: translateX(16px);
+}
+
+[dir="rtl"] .ilc-switch input:checked + span::before,
+.rtl .ilc-switch input:checked + span::before {
+	transform: translateX(-16px);
+}
+
+.ilc-switch input:focus-visible + span {
+	outline: 2px solid #2271b1;
+	outline-offset: 2px;
+}
+
+/* Checklist */
+.ilc-summary {
+	display: flex;
+	gap: 8px;
+	margin: 8px 0 4px;
+}
+
+.ilc-pill {
+	padding: 4px 10px;
+	border-radius: 12px;
+	font-weight: 600;
+	font-size: 13px;
+}
+
+.ilc-pill.is-pass { background: #e5f4e4; color: #1e6b1a; }
+.ilc-pill.is-warn { background: #fcf0d4; color: #8a5a00; }
+.ilc-pill.is-fail { background: #fbe4e4; color: #a01818; }
+
+.ilc-checks {
+	margin: 0;
+	max-width: 900px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+}
+
+.ilc-check {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin: 0;
+	padding: 12px 16px;
+	border-bottom: 1px solid #f0f0f1;
+}
+
+.ilc-check:last-child {
+	border-bottom: 0;
+}
+
+.ilc-check-icon {
+	width: 24px;
+	height: 24px;
+	border-radius: 50%;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-weight: 700;
+	font-size: 13px;
+	flex-shrink: 0;
+}
+
+.ilc-check.is-pass .ilc-check-icon { background: #e5f4e4; color: #1e6b1a; }
+.ilc-check.is-warn .ilc-check-icon { background: #fcf0d4; color: #8a5a00; }
+.ilc-check.is-fail .ilc-check-icon { background: #fbe4e4; color: #a01818; }
+
+.ilc-check-body {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.ilc-check-detail {
+	color: #646970;
+}
+
+/* Checklist — dashboard widget */
+#eshkolit_checklist .ilc-checks-compact {
+	border-radius: 6px;
+}
+
+#eshkolit_checklist .ilc-check {
+	padding: 8px 10px;
+	gap: 10px;
+}
+
+#eshkolit_checklist .ilc-check-detail {
+	font-size: 12px;
+}
+
+#eshkolit_checklist .ilc-more {
+	color: #646970;
+	margin: 6px 0 0;
+}
+
+.ilc-pro-note { display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 900px; margin: 12px 0; padding: 4px 14px; background: #fff; border: 1px solid #c3c4c7; border-inline-start: 4px solid #2271b1; }
+.ilc-pro-note p { margin: 8px 0; }
+.ilc-pro-note-x { font-size: 20px; line-height: 1; text-decoration: none; color: #787c82; }

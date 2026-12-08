@@ -1,0 +1,37 @@
+/* Eshkolit — address suggestions dropdown */
+.ilc-ac {
+	position: absolute;
+	z-index: 99999;
+	max-height: 280px;
+	overflow-y: auto;
+	margin-top: 2px;
+	background: #fff;
+	border: 1px solid #d0d0d0;
+	border-radius: 6px;
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+	text-align: right;
+	font-size: 15px;
+	line-height: 1.4;
+	box-sizing: border-box;
+}
+
+.ilc-ac[hidden] {
+	display: none;
+}
+
+.ilc-ac-item {
+	padding: 9px 12px;
+	cursor: pointer;
+	color: #1e1e1e;
+}
+
+.ilc-ac-item.is-active,
+.ilc-ac-item:hover {
+	background: #f0f4ff;
+}
+
+.ilc-ac-empty {
+	padding: 9px 12px;
+	color: #757575;
+	font-size: 14px;
+}

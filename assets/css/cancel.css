@@ -1,0 +1,12 @@
+.ilc-cancel{max-width:640px}
+.ilc-cancel label{display:block;font-weight:600;margin-bottom:4px}
+.ilc-cancel input[type=text],.ilc-cancel input[type=email],.ilc-cancel textarea{width:100%;box-sizing:border-box}
+.ilc-cancel fieldset{border:1px solid #ddd;border-radius:6px;padding:12px 16px;margin:0 0 16px}
+.ilc-cancel legend{font-weight:600;padding:0 6px}
+.ilc-cancel .ilc-cancel-item{display:flex;gap:8px;align-items:center;font-weight:400;padding:6px 0}
+.ilc-cancel .ilc-cancel-item span{margin-inline-start:auto}
+.ilc-cancel-ok,.ilc-cancel-err{padding:12px 16px;border-radius:6px;margin-bottom:16px}
+.ilc-cancel-ok{background:#edfaef;border:1px solid #46b450}
+.ilc-cancel-err{background:#fcf0f1;border:1px solid #d63638}
+.ilc-cancel-note{font-size:.9em;color:#555}
+.ilc-hp{position:absolute;inset-inline-start:-9999px;height:0;overflow:hidden}
