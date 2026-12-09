@@ -161,13 +161,18 @@ class Eshkolit_Settings {
 	}
 
 	public static function save() {
+		// WooCommerce checks this token too; it is checked here as well so this method is safe on its own.
+		check_admin_referer( 'woocommerce-settings' );
+		if ( ! current_user_can( 'manage_woocommerce' ) ) {
+			return;
+		}
 		$section = self::current();
 		if ( '' !== $section ) {
 			woocommerce_update_options( self::fields( $section ) );
 			return;
 		}
-		// Modules page: one switch per available module. WooCommerce has already checked the nonce.
-		$posted = isset( $_POST['eshkolit_module'] ) ? array_map( 'sanitize_key', array_keys( (array) map_deep( wp_unslash( $_POST['eshkolit_module'] ), 'sanitize_text_field' ) ) ) : array(); // phpcs:ignore WordPress.Security.NonceVerification
+		// Modules page: one switch per available module.
+		$posted = isset( $_POST['eshkolit_module'] ) ? array_map( 'sanitize_key', array_keys( (array) map_deep( wp_unslash( $_POST['eshkolit_module'] ), 'sanitize_text_field' ) ) ) : array();
 		foreach ( Eshkolit_Modules::all() as $key => $m ) {
 			if ( 'available' === $m['status'] && ! empty( $m['option'] ) ) {
 				update_option( $m['option'], in_array( $key, $posted, true ) ? 'yes' : 'no' );

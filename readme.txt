@@ -5,7 +5,7 @@ Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.2.4
+Stable tag: 1.2.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -56,6 +56,14 @@ From the street list published by the Israel Population and Immigration Authorit
 
 Eshkolit removes its settings when you delete it. Orders, customers, cancellation requests and privacy records are not deleted.
 
+== External services ==
+
+Eshkolit does not connect to any third-party service, and does not send data from your store to anyone.
+
+* The address autocomplete, the product search and all other modules run on your own server, using data bundled in the plugin.
+* The Store checklist makes one request to your own store's home page, to read its public HTML. Nothing leaves your server.
+* The Google Consent Mode module only prints the consent defaults that you choose in its settings. It does not load Google Tag Manager or any other external script. Loading your own tag is your decision, with your own account, and is covered by that service's terms.
+
 == Third-party data ==
 
 * Localities and streets: "רשימת רחובות ישראל" (list of streets in Israel), published by the Israel Population and Immigration Authority on the national open data portal, data.gov.il, for free public use. The bundled copy is a snapshot taken in December 2026.
@@ -63,6 +71,10 @@ Eshkolit removes its settings when you delete it. Orders, customers, cancellatio
 * Holiday dates in data/holidays.json are generated from the Hebrew calendar.
 
 == Changelog ==
+
+= 1.2.5 =
+* Saving module switches checks the security token explicitly.
+* The readme lists the external services (none).
 
 = 1.2.4 =
 * The version is shown next to the modules title on the settings page.
