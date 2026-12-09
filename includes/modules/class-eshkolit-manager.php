@@ -698,9 +698,12 @@ class Eshkolit_Manager {
 		$d = self::order_detail( $o );
 		nocache_headers();
 		header( 'Content-Type: text/html; charset=utf-8' );
-		echo '<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>' . esc_html( sprintf( /* translators: %s: order number */ __( 'Packing slip #%s', 'eshkolit' ), $o->get_order_number() ) ) . '</title><style>';
-		echo 'body{font:15px/1.5 Arial,Helvetica,sans-serif;color:#111;margin:0;padding:28px}h1{font-size:24px;margin:0 0 4px}.m{color:#555;margin:0 0 18px}.box{border:1px solid #bbb;border-radius:6px;padding:12px 14px;margin:0 0 16px}.box h2{font-size:13px;color:#555;margin:0 0 6px;text-transform:uppercase}table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #ccc;padding:9px 6px;text-align:start;vertical-align:middle}th{font-size:13px;color:#555}.q{font-weight:700;font-size:18px;text-align:center;width:60px}.c{width:34px}.ck{display:inline-block;width:16px;height:16px;border:2px solid #333;border-radius:3px}.note{background:#fff8e1;border-color:#e0b100}.sku{color:#666;font-size:12px}@media print{body{padding:0}button{display:none}}';
-		echo '</style></head><body>';
+		echo '<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>' . esc_html( sprintf( /* translators: %s: order number */ __( 'Packing slip #%s', 'eshkolit' ), $o->get_order_number() ) ) . '</title>';
+		$css = 'body{font:15px/1.5 Arial,Helvetica,sans-serif;color:#111;margin:0;padding:28px}h1{font-size:24px;margin:0 0 4px}.m{color:#555;margin:0 0 18px}.box{border:1px solid #bbb;border-radius:6px;padding:12px 14px;margin:0 0 16px}.box h2{font-size:13px;color:#555;margin:0 0 6px;text-transform:uppercase}table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #ccc;padding:9px 6px;text-align:start;vertical-align:middle}th{font-size:13px;color:#555}.q{font-weight:700;font-size:18px;text-align:center;width:60px}.c{width:34px}.ck{display:inline-block;width:16px;height:16px;border:2px solid #333;border-radius:3px}.note{background:#fff8e1;border-color:#e0b100}.sku{color:#666;font-size:12px}@media print{body{padding:0}button{display:none}}';
+		wp_register_style( 'eshkolit-slip', false, array(), ESHKOLIT_VERSION );
+		wp_add_inline_style( 'eshkolit-slip', $css );
+		wp_print_styles( 'eshkolit-slip' );
+		echo '</head><body>';
 		echo '<h1>' . esc_html( get_bloginfo( 'name' ) ) . '</h1><p class="m">' . esc_html( sprintf( /* translators: %s: order number */ __( 'Packing slip #%s', 'eshkolit' ), $o->get_order_number() ) ) . ' · ' . esc_html( wp_date( 'd/m/Y H:i', $o->get_date_created() ? $o->get_date_created()->getTimestamp() : time() ) ) . '</p>';
 		echo '<div class="box"><h2>' . esc_html__( 'Ship to', 'eshkolit' ) . '</h2><strong>' . esc_html( $d['name'] ) . '</strong><br>' . implode( '<br>', array_map( 'esc_html', $d['address'] ) );
 		if ( $d['phone'] ) {
@@ -717,8 +720,9 @@ class Eshkolit_Manager {
 		foreach ( $d['items'] as $it ) {
 			echo '<tr><td class="c"><span class="ck"></span></td><td>' . esc_html( $it['name'] ) . ( $it['sku'] ? '<div class="sku">' . esc_html( $it['sku'] ) . '</div>' : '' ) . '</td><td class="q">' . (int) $it['qty'] . '</td></tr>';
 		}
-		echo '</tbody></table><p style="margin-top:20px"><button onclick="window.print()">' . esc_html__( 'Print packing slip', 'eshkolit' ) . '</button></p>';
-		echo '<script>window.addEventListener("load",function(){setTimeout(function(){window.print();},300);});</script></body></html>';
+		echo '</tbody></table><p style="margin-top:20px"><button id="eshkolit-print">' . esc_html__( 'Print packing slip', 'eshkolit' ) . '</button></p>';
+		wp_print_inline_script_tag( 'window.addEventListener("load",function(){document.getElementById("eshkolit-print").addEventListener("click",function(){window.print();});setTimeout(function(){window.print();},300);});' );
+		echo '</body></html>';
 		exit;
 	}
 

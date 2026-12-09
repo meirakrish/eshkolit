@@ -28,6 +28,7 @@ class Eshkolit_Cancel {
 		add_filter( 'manage_' . self::CPT . '_posts_columns', array( __CLASS__, 'columns' ) );
 		add_action( 'manage_' . self::CPT . '_posts_custom_column', array( __CLASS__, 'column' ), 10, 2 );
 		add_action( 'add_meta_boxes', array( __CLASS__, 'metabox' ) );
+		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'admin_assets' ) );
 		add_action( 'save_post_' . self::CPT, array( __CLASS__, 'save' ) );
 		add_action( 'admin_post_eshkolit_cancel_refund', array( __CLASS__, 'refund' ) );
 		add_action( 'admin_notices', array( __CLASS__, 'admin_notice' ) );
@@ -203,6 +204,14 @@ class Eshkolit_Cancel {
 			return;
 		}
 		wp_enqueue_style( 'eshkolit-cancel', ESHKOLIT_URL . 'assets/css/cancel.css', array(), ESHKOLIT_VERSION );
+	}
+
+	/** Admin script for the request screen only. */
+	public static function admin_assets() {
+		$screen = get_current_screen();
+		if ( $screen && self::CPT === $screen->post_type ) {
+			wp_enqueue_script( 'eshkolit-cancel-admin', ESHKOLIT_URL . 'assets/js/cancel-admin.js', array(), ESHKOLIT_VERSION, true );
+		}
 	}
 
 	private static function is_form_page() {
@@ -580,7 +589,7 @@ class Eshkolit_Cancel {
 		if ( $order && 'refunded' !== $status && 'rejected' !== $status ) {
 			$net = max( 0, (float) get_post_meta( $id, '_eshkolit_amount', true ) - (float) get_post_meta( $id, '_eshkolit_fee', true ) );
 			$url = wp_nonce_url( admin_url( 'admin-post.php?action=eshkolit_cancel_refund&request=' . $id ), 'eshkolit_cancel_refund_' . $id );
-			echo '<p><a class="button button-primary" href="' . esc_url( $url ) . '" onclick="return confirm(\'' . esc_js( __( 'Record a refund on the order?', 'eshkolit' ) ) . '\')">' . esc_html( sprintf( /* translators: %s: amount */ __( 'Record refund of %s on the order', 'eshkolit' ), wp_strip_all_tags( wc_price( $net ) ) ) ) . '</a> ';
+			echo '<p><a class="button button-primary" href="' . esc_url( $url ) . '" data-eshkolit-confirm="' . esc_attr( __( 'Record a refund on the order?', 'eshkolit' ) ) . '">' . esc_html( sprintf( /* translators: %s: amount */ __( 'Record refund of %s on the order', 'eshkolit' ), wp_strip_all_tags( wc_price( $net ) ) ) ) . '</a> ';
 			echo '<span class="description">' . esc_html__( 'This records the refund in WooCommerce and updates the stock. It does not move money: refund the payment with your payment provider.', 'eshkolit' ) . '</span></p>';
 		}
 	}

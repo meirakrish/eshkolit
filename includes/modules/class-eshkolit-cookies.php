@@ -114,7 +114,7 @@ class Eshkolit_Cookies {
 		if ( 'no' === get_option( 'eshkolit_cookie_gcm', 'yes' ) ) {
 			return;
 		}
-		echo "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',analytics_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500});</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput
+		wp_print_inline_script_tag( "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',analytics_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500});" );
 	}
 
 	public static function consent_type() {
