@@ -5,7 +5,7 @@ Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.2.11
+Stable tag: 1.2.12
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -76,6 +76,9 @@ Eshkolit does not connect to any third-party service, and does not send data fro
 * Holiday dates in data/holidays.json are generated from the Hebrew calendar.
 
 == Changelog ==
+
+= 1.2.12 =
+* Hiding sold-out products now filters inside the shop query instead of fetching a list of product ids first (faster on large catalogs).
 
 = 1.2.11 =
 * Store manager: order status tabs, order search placeholder and shipping carrier suggestions are now translatable (English source strings).

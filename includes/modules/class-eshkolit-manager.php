@@ -496,43 +496,38 @@ class Eshkolit_Manager {
 		wp_send_json_success( array( 'hide_oos' => self::oos_rule_on() ) );
 	}
 
-	/** Ids of sold-out published products that should not show (the "keep visible" ones are left out). */
-	private static function oos_hidden_ids() {
-		if ( 'yes' !== get_option( 'eshkolit_mgr_hide_oos', 'no' ) ) {
-			return array();
-		}
-		$q = new WP_Query(
-			array(
-				'post_type'      => 'product',
-				'post_status'    => 'publish',
-				'posts_per_page' => -1,
-				'fields'         => 'ids',
-				'no_found_rows'  => true,
-				'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery
-					'relation' => 'AND',
-					array( 'key' => '_stock_status', 'value' => 'outofstock' ),
-					array(
-						'relation' => 'OR',
-						array( 'key' => '_eshkolit_keep_visible', 'compare' => 'NOT EXISTS' ),
-						array( 'key' => '_eshkolit_keep_visible', 'value' => 'yes', 'compare' => '!=' ),
-					),
-				),
-			)
+	/**
+	 * Meta clause that keeps a product visible unless it is sold out and not marked "keep visible".
+	 * Used inside the shop query itself, so no list of ids has to be fetched first.
+	 */
+	private static function oos_visible_clause() {
+		return array(
+			'relation' => 'OR',
+			array( 'key' => '_stock_status', 'compare' => 'NOT EXISTS' ),
+			array( 'key' => '_stock_status', 'value' => 'outofstock', 'compare' => '!=' ),
+			array( 'key' => '_eshkolit_keep_visible', 'value' => 'yes' ),
 		);
-		return array_map( 'intval', $q->posts );
+	}
+
+	/** Adds the clause to an existing meta query without changing what that query already means. */
+	private static function with_oos_clause( $meta_query ) {
+		$clause = self::oos_visible_clause();
+		if ( empty( $meta_query ) || ! is_array( $meta_query ) ) {
+			return array( $clause );
+		}
+		return array( 'relation' => 'AND', $meta_query, $clause );
 	}
 
 	public static function hide_oos_in_query( $q ) {
-		$ids = self::oos_hidden_ids();
-		if ( $ids ) {
-			$q->set( 'post__not_in', array_merge( (array) $q->get( 'post__not_in' ), $ids ) );
+		if ( 'yes' !== get_option( 'eshkolit_mgr_hide_oos', 'no' ) ) {
+			return;
 		}
+		$q->set( 'meta_query', self::with_oos_clause( $q->get( 'meta_query' ) ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
 	}
 
 	public static function hide_oos_in_shortcode( $args ) {
-		$ids = self::oos_hidden_ids();
-		if ( $ids ) {
-			$args['post__not_in'] = array_merge( isset( $args['post__not_in'] ) ? (array) $args['post__not_in'] : array(), $ids );
+		if ( 'yes' === get_option( 'eshkolit_mgr_hide_oos', 'no' ) ) {
+			$args['meta_query'] = self::with_oos_clause( isset( $args['meta_query'] ) ? $args['meta_query'] : array() ); // phpcs:ignore WordPress.DB.SlowDBQuery
 		}
 		return $args;
 	}
