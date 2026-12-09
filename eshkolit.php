@@ -35,6 +35,8 @@ require_once ESHKOLIT_DIR . '/includes/modules/class-eshkolit-search.php';
 require_once ESHKOLIT_DIR . '/includes/class-eshkolit-calendar.php';
 require_once ESHKOLIT_DIR . '/includes/modules/class-eshkolit-shabbat.php';
 require_once ESHKOLIT_DIR . '/includes/modules/class-eshkolit-cancel.php';
+require_once ESHKOLIT_DIR . '/includes/class-eshkolit-barcode.php';
+require_once ESHKOLIT_DIR . '/includes/class-eshkolit-slip.php';
 require_once ESHKOLIT_DIR . '/includes/modules/class-eshkolit-manager.php';
 require_once ESHKOLIT_DIR . '/includes/modules/class-eshkolit-cookies.php';
 

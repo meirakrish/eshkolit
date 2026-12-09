@@ -18,7 +18,7 @@ class Eshkolit_Manager {
 		add_action( 'admin_init', array( __CLASS__, 'maybe_create_page' ) );
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'assets' ) );
 		add_filter( 'wp_robots', array( __CLASS__, 'noindex' ) );
-		// Sold-out products the owner chose to hide, and the printable packing slip and tracking details.
+		// Sold-out products the owner chose to hide, and the printable delivery note and tracking details.
 		add_action( 'woocommerce_product_query', array( __CLASS__, 'hide_oos_in_query' ) );
 		add_filter( 'woocommerce_shortcode_products_query', array( __CLASS__, 'hide_oos_in_shortcode' ) );
 		add_action( 'template_redirect', array( __CLASS__, 'packing_slip' ), 1 );
@@ -87,7 +87,7 @@ class Eshkolit_Manager {
 	/* ---------- settings ---------- */
 
 	public static function fields() {
-		return array(
+		$fields = array(
 			array(
 				'title' => __( 'Simple store manager', 'eshkolit' ),
 				'type'  => 'title',
@@ -129,6 +129,7 @@ class Eshkolit_Manager {
 				'id'   => 'eshkolit_mgr_section',
 			),
 		);
+		return array_merge( $fields, Eshkolit_Slip::fields() );
 	}
 
 	public static function can() {
@@ -262,7 +263,7 @@ class Eshkolit_Manager {
 					'noteslabel'    => __( 'Notes', 'eshkolit' ),
 					'addnote'       => __( 'Add a note', 'eshkolit' ),
 					'sendcust'      => __( 'Send to the customer', 'eshkolit' ),
-					'printslip'     => __( 'Print packing slip', 'eshkolit' ),
+					'printslip'     => __( 'Print delivery note', 'eshkolit' ),
 					'shipped'       => __( 'Marked as shipped', 'eshkolit' ),
 					'shipping'      => __( 'Shipping', 'eshkolit' ),
 					'discount'      => __( 'Discount', 'eshkolit' ),
@@ -526,7 +527,7 @@ class Eshkolit_Manager {
 		return $args;
 	}
 
-	/* ---------- order details, tracking and the packing slip ---------- */
+	/* ---------- order details, tracking and the delivery note ---------- */
 
 	private static function money( $o, $n ) {
 		return wp_strip_all_tags( html_entity_decode( wc_price( $n, array( 'currency' => $o->get_currency() ) ) ) );
@@ -682,7 +683,7 @@ class Eshkolit_Manager {
 		}
 	}
 
-	/** A clean printable packing slip (no prices): ?eshkolit_slip=ORDER_ID&n=NONCE */
+	/** A printable delivery note, no prices (layout and switches: Eshkolit_Slip): ?eshkolit_slip=ORDER_ID&n=NONCE */
 	public static function packing_slip() {
 		if ( empty( $_GET['eshkolit_slip'] ) ) {
 			return;
@@ -698,31 +699,7 @@ class Eshkolit_Manager {
 		$d = self::order_detail( $o );
 		nocache_headers();
 		header( 'Content-Type: text/html; charset=utf-8' );
-		echo '<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>' . esc_html( sprintf( /* translators: %s: order number */ __( 'Packing slip #%s', 'eshkolit' ), $o->get_order_number() ) ) . '</title>';
-		$css = 'body{font:15px/1.5 Arial,Helvetica,sans-serif;color:#111;margin:0;padding:28px}h1{font-size:24px;margin:0 0 4px}.m{color:#555;margin:0 0 18px}.box{border:1px solid #bbb;border-radius:6px;padding:12px 14px;margin:0 0 16px}.box h2{font-size:13px;color:#555;margin:0 0 6px;text-transform:uppercase}table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #ccc;padding:9px 6px;text-align:start;vertical-align:middle}th{font-size:13px;color:#555}.q{font-weight:700;font-size:18px;text-align:center;width:60px}.c{width:34px}.ck{display:inline-block;width:16px;height:16px;border:2px solid #333;border-radius:3px}.note{background:#fff8e1;border-color:#e0b100}.sku{color:#666;font-size:12px}@media print{body{padding:0}button{display:none}}';
-		wp_register_style( 'eshkolit-slip', false, array(), ESHKOLIT_VERSION );
-		wp_add_inline_style( 'eshkolit-slip', $css );
-		wp_print_styles( 'eshkolit-slip' );
-		echo '</head><body>';
-		echo '<h1>' . esc_html( get_bloginfo( 'name' ) ) . '</h1><p class="m">' . esc_html( sprintf( /* translators: %s: order number */ __( 'Packing slip #%s', 'eshkolit' ), $o->get_order_number() ) ) . ' · ' . esc_html( wp_date( 'd/m/Y H:i', $o->get_date_created() ? $o->get_date_created()->getTimestamp() : time() ) ) . '</p>';
-		echo '<div class="box"><h2>' . esc_html__( 'Ship to', 'eshkolit' ) . '</h2><strong>' . esc_html( $d['name'] ) . '</strong><br>' . implode( '<br>', array_map( 'esc_html', $d['address'] ) );
-		if ( $d['phone'] ) {
-			echo '<br>' . esc_html( $d['phone'] );
-		}
-		if ( $d['method'] ) {
-			echo '<br>' . esc_html__( 'Shipping method', 'eshkolit' ) . ': ' . esc_html( $d['method'] );
-		}
-		echo '</div>';
-		if ( '' !== trim( (string) $d['note'] ) ) {
-			echo '<div class="box note"><h2>' . esc_html__( 'Note from the customer', 'eshkolit' ) . '</h2>' . esc_html( $d['note'] ) . '</div>';
-		}
-		echo '<table><thead><tr><th class="c"></th><th>' . esc_html__( 'Items', 'eshkolit' ) . '</th><th class="q">' . esc_html__( 'Quantity', 'eshkolit' ) . '</th></tr></thead><tbody>';
-		foreach ( $d['items'] as $it ) {
-			echo '<tr><td class="c"><span class="ck"></span></td><td>' . esc_html( $it['name'] ) . ( $it['sku'] ? '<div class="sku">' . esc_html( $it['sku'] ) . '</div>' : '' ) . '</td><td class="q">' . (int) $it['qty'] . '</td></tr>';
-		}
-		echo '</tbody></table><p style="margin-top:20px"><button id="eshkolit-print">' . esc_html__( 'Print packing slip', 'eshkolit' ) . '</button></p>';
-		wp_print_inline_script_tag( 'window.addEventListener("load",function(){document.getElementById("eshkolit-print").addEventListener("click",function(){window.print();});setTimeout(function(){window.print();},300);});' );
-		echo '</body></html>';
+		Eshkolit_Slip::render( $o, $d );
 		exit;
 	}
 

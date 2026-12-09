@@ -1262,3 +1262,88 @@ msgstr "למידע נוסף"
 
 msgid "Dismiss"
 msgstr "סגירה"
+
+#: includes/class-eshkolit-slip.php:0
+msgid "Delivery note"
+msgstr "תעודת משלוח"
+
+#. translators: %s: order number
+#: includes/class-eshkolit-slip.php:0
+msgid "Delivery note #%s"
+msgstr "תעודת משלוח #%s"
+
+#: includes/class-eshkolit-slip.php:0
+msgid "Print delivery note"
+msgstr "הדפסת תעודת משלוח"
+
+#: includes/class-eshkolit-slip.php:0
+msgid "Clean ledger"
+msgstr "עיצוב נקי"
+
+#: includes/class-eshkolit-slip.php:0
+msgid "Black band"
+msgstr "פס שחור"
+
+#: includes/class-eshkolit-slip.php:0
+msgid "Slip with address label"
+msgstr "תעודה עם מדבקת כתובת"
+
+#: includes/class-eshkolit-slip.php:0
+msgid "The printable slip for packing an order. It never shows prices."
+msgstr "התעודה להדפסה לאריזת הזמנה. היא אף פעם לא מציגה מחירים."
+
+#: includes/class-eshkolit-slip.php:0
+msgid "Layout"
+msgstr "עיצוב"
+
+#: includes/class-eshkolit-slip.php:0
+msgid "Show on the delivery note"
+msgstr "להציג בתעודת המשלוח"
+
+#: includes/class-eshkolit-slip.php:0
+msgid "Product SKU"
+msgstr "מק״ט המוצר"
+
+#: includes/class-eshkolit-slip.php:0
+msgid "Store logo (the logo set in your theme)"
+msgstr "לוגו החנות (הלוגו שהוגדר בערכת העיצוב)"
+
+#: includes/class-eshkolit-slip.php:0
+msgid "Order number as a barcode (for a barcode scanner)"
+msgstr "מספר ההזמנה כברקוד (לקורא ברקוד)"
+
+#: includes/class-eshkolit-slip.php:0
+msgid "Lines"
+msgstr "שורות"
+
+#: includes/class-eshkolit-slip.php:0
+msgid "Units"
+msgstr "יחידות"
+
+#: includes/class-eshkolit-slip.php:0
+msgid "Delivery"
+msgstr "משלוח"
+
+#: includes/class-eshkolit-slip.php:0
+msgid "Cut and stick on the parcel"
+msgstr "גזור והדבק על החבילה"
+
+#: includes/class-eshkolit-slip.php:0
+msgid "To"
+msgstr "אל"
+
+#: includes/class-eshkolit-slip.php:0
+msgid "From"
+msgstr "מאת"
+
+#: includes/class-eshkolit-slip.php:0
+msgid "Picked by"
+msgstr "ליקט"
+
+#: includes/class-eshkolit-slip.php:0
+msgid "Checked by"
+msgstr "נבדק"
+
+#: includes/class-eshkolit-slip.php:0
+msgid "Packed on"
+msgstr "תאריך אריזה"
