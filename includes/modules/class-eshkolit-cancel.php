@@ -179,7 +179,7 @@ class Eshkolit_Cancel {
 			array(
 				'post_type'    => 'page',
 				'post_status'  => 'publish',
-				'post_title'   => 'ביטול עסקה',
+				'post_title'   => __( 'Cancel transaction', 'eshkolit' ),
 				'post_name'    => 'cancel-order',
 				'post_content' => '<!-- wp:paragraph --><p>' . esc_html( self::policy_text() ) . '</p><!-- /wp:paragraph --><!-- wp:shortcode -->[eshkolit_cancel_form]<!-- /wp:shortcode -->',
 			)

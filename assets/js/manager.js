@@ -347,7 +347,7 @@
 		var state = { page: 1, filter: startFilter || 'open', search: '' };
 		var bar = el('div', 'ilc-mgr-bar');
 		var filters = el('div', 'ilc-mgr-filters');
-		[['all', 'הכל'], ['open', 'פתוחות'], ['processing', 'בטיפול'], ['on-hold', 'בהמתנה'], ['pending', 'ממתין לתשלום'], ['completed', 'הושלמו'], ['cancelled', 'בוטלו'], ['refunded', 'הוחזרו']].forEach(function (f) {
+		[['all', T.all], ['open', T.fOpen], ['processing', T.fProcessing], ['on-hold', T.fOnHold], ['pending', T.fPending], ['completed', T.fCompleted], ['cancelled', T.fCancelled], ['refunded', T.fRefunded]].forEach(function (f) {
 			var b = el('button', 'ilc-mgr-filter', f[1]); b.type = 'button'; b.dataset.f = f[0];
 			b.addEventListener('click', function () { state.filter = f[0]; state.page = 1; mark(); load(true); });
 			filters.appendChild(b);
@@ -395,7 +395,7 @@
 				if (state.page < last && list.scrollHeight <= list.clientHeight + 10) { state.page++; load(false); }
 			}).catch(function (e) { busy = false; list.textContent = ''; list.appendChild(el('p', 'ilc-mgr-note is-bad', e.message)); });
 		}
-		bindSearch('חיפוש הזמנה לפי מספר, שם או טלפון', function (v) { state.search = v; state.page = 1; load(true); });
+		bindSearch(T.orderSearch, function (v) { state.search = v; state.page = 1; load(true); });
 		load(true);
 	}
 
@@ -501,7 +501,7 @@
 			var form = el('div', 'ilc-mgr-otrack');
 			var car = el('input', 'ilc-mgr-input'); car.type = 'text'; car.value = d.carrier; car.setAttribute('list', 'ilc-carriers'); car.maxLength = 60;
 			var dl = el('datalist'); dl.id = 'ilc-carriers';
-			['דואר ישראל', 'שליחות', 'איסוף עצמי', 'UPS', 'DHL'].forEach(function (c) { var op = el('option'); op.value = c; dl.appendChild(op); });
+			[T.carrierPost, T.carrierCourier, T.carrierPickup, 'UPS', 'DHL'].forEach(function (c) { var op = el('option'); op.value = c; dl.appendChild(op); });
 			var num = el('input', 'ilc-mgr-input'); num.type = 'text'; num.value = d.number; num.dir = 'ltr'; num.maxLength = 60;
 			var lnk = el('input', 'ilc-mgr-input'); lnk.type = 'url'; lnk.value = d.link; lnk.dir = 'ltr'; lnk.maxLength = 300;
 			form.appendChild(field2(T.carrier, car)); form.appendChild(dl); form.appendChild(field2(T.trackno, num)); form.appendChild(field2(T.tracklink, lnk));

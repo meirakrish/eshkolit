@@ -150,7 +150,7 @@ class Eshkolit_Manager {
 			array(
 				'post_type'    => 'page',
 				'post_status'  => 'publish',
-				'post_title'   => 'ניהול החנות',
+				'post_title'   => __( 'Store management', 'eshkolit' ),
 				'post_name'    => 'store-manager',
 				'post_content' => '<!-- wp:shortcode -->[eshkolit_manager]<!-- /wp:shortcode -->',
 			)
@@ -191,6 +191,17 @@ class Eshkolit_Manager {
 				'hideOos'  => self::oos_rule_on(),
 				'i18n'     => array(
 					'leftStock'     => __( 'in stock', 'eshkolit' ),
+					'fOpen'         => __( 'Open', 'eshkolit' ),
+					'fProcessing'   => __( 'Processing', 'eshkolit' ),
+					'fOnHold'       => __( 'On hold', 'eshkolit' ),
+					'fPending'      => __( 'Pending payment', 'eshkolit' ),
+					'fCompleted'    => __( 'Completed', 'eshkolit' ),
+					'fCancelled'    => __( 'Cancelled', 'eshkolit' ),
+					'fRefunded'     => __( 'Refunded', 'eshkolit' ),
+					'orderSearch'   => __( 'Search orders by number, name or phone', 'eshkolit' ),
+					'carrierPost'   => __( 'Israel Post', 'eshkolit' ),
+					'carrierCourier'=> __( 'Courier', 'eshkolit' ),
+					'carrierPickup' => __( 'Self pickup', 'eshkolit' ),
 					'soldOut'       => __( 'Sold out', 'eshkolit' ),
 					'inStockYes'    => __( 'In stock', 'eshkolit' ),
 					'pToday'        => __( 'Today', 'eshkolit' ),
