@@ -65,8 +65,7 @@ class Eshkolit_Settings {
 			);
 		}
 		echo '<ul class="subsubsub">' . implode( ' | ', $links ) . '</ul>'; // phpcs:ignore WordPress.Security.EscapeOutput -- built from escaped parts.
-		/* translators: %s: plugin version number */
-		echo '<p class="description" style="margin:0 0 6px;text-align:start;font-size:13px;">' . esc_html( sprintf( __( 'Eshkolit version %s', 'eshkolit' ), ESHKOLIT_VERSION ) ) . '</p><br class="clear" />';
+		echo '<br class="clear" />';
 	}
 
 	/* ---------- settings per section ---------- */
@@ -203,7 +202,9 @@ class Eshkolit_Settings {
 			'pro'     => 'Eshkolit Pro',
 			'service' => __( 'Online service', 'eshkolit' ),
 		);
-		echo '<h2>' . esc_html__( 'Eshkolit modules', 'eshkolit' ) . '</h2>';
+		/* translators: %s: plugin version number */
+		$version = sprintf( __( 'Version %s', 'eshkolit' ), ESHKOLIT_VERSION );
+		echo '<h2>' . esc_html__( 'Eshkolit modules', 'eshkolit' ) . ' <span style="display:inline-block;margin:0 10px;padding:2px 10px;border-radius:12px;background:#e0e7ff;color:#1d2fa3;font-size:13px;font-weight:600;vertical-align:middle;">' . esc_html( $version ) . '</span></h2>';
 		echo '<p>' . esc_html__( 'Turn each module on or off. Changes apply after you save.', 'eshkolit' ) . '</p>';
 		if ( self::show_pro_note() ) {
 			printf(

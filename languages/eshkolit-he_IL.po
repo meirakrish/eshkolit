@@ -1361,5 +1361,5 @@ msgid "Print"
 msgstr "הדפסה"
 
 #: includes/class-eshkolit-settings.php:0
-msgid "Eshkolit version %s"
-msgstr "גרסת אשכולית: %s"
+msgid "Version %s"
+msgstr "גרסה %s"
