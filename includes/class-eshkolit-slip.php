@@ -111,7 +111,7 @@ class Eshkolit_Slip {
 
 	/** A box on the order screen with the print button. */
 	public static function metabox() {
-		add_meta_box( 'eshkolit_slip', __( 'Delivery note', 'eshkolit' ), array( __CLASS__, 'metabox_box' ), self::order_screens(), 'side', 'default' );
+		add_meta_box( 'eshkolit_slip', __( 'Delivery note', 'eshkolit' ), array( __CLASS__, 'metabox_box' ), self::order_screens(), 'side', 'high' );
 	}
 
 	public static function metabox_box( $post_or_order ) {
