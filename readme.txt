@@ -5,7 +5,7 @@ Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.2.9
+Stable tag: 1.2.10
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,7 +22,8 @@ Eshkolit (אשכולית) adds the pieces an Israeli WooCommerce store usually h
 * **Israeli ID number check** – an optional or required ID number field with check-digit validation.
 * **Store checklist** – scans the store and lists what is still missing for selling in Israel.
 * **Closing on Shabbat and holidays** – no orders from candle lighting until the end of Shabbat or the holiday, with times for your city and a notice saying when ordering reopens.
-* **Simple store manager** – a clear Hebrew screen on the front of your site for daily work: sales, products, stock, featured products and orders, with a printable packing slip and tracking details.
+* **Simple store manager** – a clear Hebrew screen on the front of your site for daily work: sales, products, stock, featured products and orders, with tracking details and a print button for the delivery note.
+* **Delivery notes** – a printable delivery note for packing orders, with three black-and-white layouts and an optional order barcode. Print it from the order screen or the orders list. It never shows prices.
 * **Cancel transaction (ביטול עסקה)** – a cancellation form with a cancellation window, fee calculation and a log of requests.
 * **Cookie consent** – a cookie banner with a real choice. Analytics and marketing code runs only after the visitor agrees. Google Consent Mode is supported.
 * **Hebrew product search** – product search that understands Hebrew prefixes and plurals.
@@ -48,6 +49,10 @@ Eshkolit Pro is a separate plugin, sold outside WordPress.org. It adds full addr
 
 The address and phone modules work with the classic checkout and the block checkout.
 
+= Where is the Print button for the delivery note? =
+
+On the order screen, in the "Delivery note" box at the top of the right-hand column. In the orders list, the Print button is in the Actions column. WooCommerce hides that column by default: click the gear icon at the top right of the orders list and tick "Actions". The layout and the details shown on the note are under WooCommerce → Settings → Eshkolit → Delivery notes.
+
 = Where does the street list come from? =
 
 From the street list published by the Israel Population and Immigration Authority on data.gov.il, bundled in the plugin. See "Third-party data" below.
@@ -71,6 +76,9 @@ Eshkolit does not connect to any third-party service, and does not send data fro
 * Holiday dates in data/holidays.json are generated from the Hebrew calendar.
 
 == Changelog ==
+
+= 1.2.10 =
+* The readme explains where the delivery note print buttons are, including how to show the Actions column in the orders list.
 
 = 1.2.9 =
 * The Print button label is centered in the orders list.
