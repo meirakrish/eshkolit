@@ -5,7 +5,11 @@ a.button.wc-action-button.eshkolit-print {
 	height: 26px !important;
 	padding: 0 8px !important;
 	overflow: visible !important;
-	line-height: 24px !important;
+	line-height: 1 !important;
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
 	white-space: nowrap;
 }
 a.button.wc-action-button.eshkolit-print::after {
