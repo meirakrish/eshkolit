@@ -3,7 +3,7 @@
  * Plugin Name: Eshkolit
  * Plugin URI: https://eshkolit.com
  * Description: WooCommerce for Israeli stores: Israeli city and street autocomplete at checkout (official data.gov.il list, with common spellings like ת"א corrected), Israeli ID number field with check-digit validation, and Israeli phone validation and formatting.
- * Version: 1.0.1
+ * Version: 1.0.2
  * Requires at least: 6.4
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ESHKOLIT_VERSION', '1.0.1' );
+define( 'ESHKOLIT_VERSION', '1.0.2' );
 define( 'ESHKOLIT_FILE', __FILE__ );
 define( 'ESHKOLIT_DIR', __DIR__ );
 define( 'ESHKOLIT_URL', plugin_dir_url( __FILE__ ) );

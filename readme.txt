@@ -5,7 +5,7 @@ Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -63,6 +63,9 @@ Eshkolit removes its settings when you delete it. Orders, customers, cancellatio
 * Holiday dates in data/holidays.json are generated from the Hebrew calendar.
 
 == Changelog ==
+
+= 1.0.2 =
+* Scripts and styles are now printed through WordPress functions.
 
 = 1.0.1 =
 * Removed site-specific account changes from the plugin.
