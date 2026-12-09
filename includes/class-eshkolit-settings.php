@@ -64,7 +64,9 @@ class Eshkolit_Settings {
 				esc_html( $label )
 			);
 		}
-		echo '<ul class="subsubsub">' . implode( ' | ', $links ) . '</ul><br class="clear" />'; // phpcs:ignore WordPress.Security.EscapeOutput -- built from escaped parts.
+		echo '<ul class="subsubsub">' . implode( ' | ', $links ) . '</ul>'; // phpcs:ignore WordPress.Security.EscapeOutput -- built from escaped parts.
+		/* translators: %s: plugin version number */
+		echo '<p class="description" style="margin:0 0 6px;text-align:end;">' . esc_html( sprintf( __( 'Eshkolit version %s', 'eshkolit' ), ESHKOLIT_VERSION ) ) . '</p><br class="clear" />';
 	}
 
 	/* ---------- settings per section ---------- */

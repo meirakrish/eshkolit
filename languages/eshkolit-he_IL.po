@@ -1359,3 +1359,7 @@ msgstr "תעודת משלוח להדפסה לאריזת הזמנות, בשלוש
 #: includes/class-eshkolit-slip.php:0
 msgid "Print"
 msgstr "הדפסה"
+
+#: includes/class-eshkolit-settings.php:0
+msgid "Eshkolit version %s"
+msgstr "גרסת אשכולית: %s"
