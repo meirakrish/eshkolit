@@ -5,7 +5,7 @@ Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.1.1
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -63,6 +63,10 @@ Eshkolit removes its settings when you delete it. Orders, customers, cancellatio
 * Holiday dates in data/holidays.json are generated from the Hebrew calendar.
 
 == Changelog ==
+
+= 1.2.0 =
+* New "Delivery notes" module: print the delivery note from the WooCommerce order screen and the orders list, without the store manager page. Works with both order storage types.
+* Delivery note settings moved to their own section.
 
 = 1.1.1 =
 * The delivery note prints from the store manager without opening a new tab.

@@ -1347,3 +1347,15 @@ msgstr "נבדק"
 #: includes/class-eshkolit-slip.php:0
 msgid "Packed on"
 msgstr "תאריך אריזה"
+
+#: includes/class-eshkolit-slip.php:0
+msgid "Delivery notes"
+msgstr "תעודות משלוח"
+
+#: includes/class-eshkolit-slip.php:0
+msgid "A printable delivery note for packing orders, with three black-and-white layouts and an optional order barcode. Print it from the order screen or the orders list."
+msgstr "תעודת משלוח להדפסה לאריזת הזמנות, בשלושה עיצובים בשחור-לבן ועם ברקוד הזמנה לבחירה. מדפיסים ממסך ההזמנה או מרשימת ההזמנות."
+
+#: includes/class-eshkolit-slip.php:0
+msgid "Print"
+msgstr "הדפסה"

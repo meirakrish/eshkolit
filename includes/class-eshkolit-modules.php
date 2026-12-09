@@ -74,6 +74,15 @@ class Eshkolit_Modules {
 				'default' => 'no',
 				'section' => 'manager',
 			),
+			'delivery_note'  => array(
+				'title'   => __( 'Delivery notes', 'eshkolit' ),
+				'desc'    => __( 'A printable delivery note for packing orders, with three black-and-white layouts and an optional order barcode. Print it from the order screen or the orders list.', 'eshkolit' ),
+				'tier'    => 'free',
+				'status'  => 'available',
+				'option'  => 'eshkolit_slip_enabled',
+				'default' => 'yes',
+				'section' => 'slip',
+			),
 			'cancellations'  => array(
 				'title'   => __( 'Cancel transaction (ביטול עסקה)', 'eshkolit' ),
 				'desc'    => __( 'A cancellation form under Israeli consumer law: cancellation window, fee calculation and a request log.', 'eshkolit' ),
@@ -123,6 +132,7 @@ class Eshkolit_Modules {
 				'hebrew_search' => array( 'option' => 'eshkolit_search_enabled', 'default' => 'yes' ),
 				'shabbat'        => array( 'option' => 'eshkolit_shabbat_enabled', 'default' => 'no' ),
 				'cancellations'  => array( 'option' => 'eshkolit_cancel_enabled', 'default' => 'no' ),
+				'delivery_note'  => array( 'option' => 'eshkolit_slip_enabled', 'default' => 'yes' ),
 				'admin'          => array( 'option' => 'eshkolit_mgr_enabled', 'default' => 'no' ),
 				'cookies'        => array( 'option' => 'eshkolit_cookies_enabled', 'default' => 'no' ),
 			)

@@ -21,7 +21,6 @@ class Eshkolit_Manager {
 		// Sold-out products the owner chose to hide, and the printable delivery note and tracking details.
 		add_action( 'woocommerce_product_query', array( __CLASS__, 'hide_oos_in_query' ) );
 		add_filter( 'woocommerce_shortcode_products_query', array( __CLASS__, 'hide_oos_in_shortcode' ) );
-		add_action( 'template_redirect', array( __CLASS__, 'packing_slip' ), 1 );
 		add_action( 'woocommerce_email_order_meta', array( __CLASS__, 'email_tracking' ), 25, 4 );
 		add_action( 'woocommerce_order_details_after_order_table', array( __CLASS__, 'account_tracking' ) );
 		// Ajax actions are registered on 'init', so add-ons hooked on plugins_loaded can add their own.
@@ -129,7 +128,7 @@ class Eshkolit_Manager {
 				'id'   => 'eshkolit_mgr_section',
 			),
 		);
-		return array_merge( $fields, Eshkolit_Slip::fields() );
+		return $fields;
 	}
 
 	public static function can() {
@@ -580,13 +579,7 @@ class Eshkolit_Manager {
 			'carrier'  => (string) $o->get_meta( '_eshkolit_tracking_carrier' ),
 			'number'   => (string) $o->get_meta( '_eshkolit_tracking_number' ),
 			'link'     => (string) $o->get_meta( '_eshkolit_tracking_link' ),
-			'slip'     => add_query_arg(
-				array(
-					'eshkolit_slip' => $o->get_id(),
-					'n'        => wp_create_nonce( 'eshkolit_slip_' . $o->get_id() ),
-				),
-				home_url( '/' )
-			),
+			'slip'     => Eshkolit_Slip::url( $o->get_id() ),
 		);
 	}
 
@@ -681,26 +674,6 @@ class Eshkolit_Manager {
 		if ( $order instanceof WC_Order ) {
 			echo wp_kses_post( self::tracking_html( $order ) );
 		}
-	}
-
-	/** A printable delivery note, no prices (layout and switches: Eshkolit_Slip): ?eshkolit_slip=ORDER_ID&n=NONCE */
-	public static function packing_slip() {
-		if ( empty( $_GET['eshkolit_slip'] ) ) {
-			return;
-		}
-		$id = absint( $_GET['eshkolit_slip'] );
-		if ( ! self::can() || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['n'] ?? '' ) ), 'eshkolit_slip_' . $id ) ) {
-			wp_die( esc_html__( 'Not allowed.', 'eshkolit' ), '', array( 'response' => 403 ) );
-		}
-		$o = wc_get_order( $id );
-		if ( ! $o ) {
-			wp_die( esc_html__( 'Not found.', 'eshkolit' ), '', array( 'response' => 404 ) );
-		}
-		$d = self::order_detail( $o );
-		nocache_headers();
-		header( 'Content-Type: text/html; charset=utf-8' );
-		Eshkolit_Slip::render( $o, $d );
-		exit;
 	}
 
 	public static function ajax_sales() {

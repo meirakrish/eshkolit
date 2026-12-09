@@ -12,6 +12,126 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class Eshkolit_Slip {
 
+	/**
+	 * @param bool $buttons Add the print buttons to the WooCommerce order screens (the Delivery notes module).
+	 *                      The print page itself also serves the store manager, so it is always registered.
+	 */
+	public static function init( $buttons ) {
+		add_action( 'template_redirect', array( __CLASS__, 'handle' ), 1 );
+		if ( $buttons ) {
+			add_filter( 'woocommerce_admin_order_actions', array( __CLASS__, 'list_action' ), 10, 2 );
+			add_action( 'add_meta_boxes', array( __CLASS__, 'metabox' ) );
+			add_action( 'admin_enqueue_scripts', array( __CLASS__, 'admin_assets' ) );
+		}
+	}
+
+	/** Address of the delivery note for an order, with its security token. */
+	public static function url( $order_id ) {
+		return add_query_arg(
+			array(
+				'eshkolit_slip' => (int) $order_id,
+				'n'             => wp_create_nonce( 'eshkolit_slip_' . (int) $order_id ),
+			),
+			home_url( '/' )
+		);
+	}
+
+	/** ?eshkolit_slip=ORDER_ID&n=TOKEN */
+	public static function handle() {
+		if ( empty( $_GET['eshkolit_slip'] ) ) {
+			return;
+		}
+		$id = absint( $_GET['eshkolit_slip'] );
+		if ( ! current_user_can( 'manage_woocommerce' ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['n'] ?? '' ) ), 'eshkolit_slip_' . $id ) ) {
+			wp_die( esc_html__( 'Not allowed.', 'eshkolit' ), '', array( 'response' => 403 ) );
+		}
+		$order = wc_get_order( $id );
+		if ( ! $order instanceof WC_Order ) {
+			wp_die( esc_html__( 'Not found.', 'eshkolit' ), '', array( 'response' => 404 ) );
+		}
+		nocache_headers();
+		header( 'Content-Type: text/html; charset=utf-8' );
+		self::render( $order, self::data( $order ) );
+		exit;
+	}
+
+	/** What the slip shows: no prices. */
+	public static function data( $o ) {
+		$items = array();
+		foreach ( $o->get_items() as $item ) {
+			$product = $item->get_product();
+			$items[] = array(
+				'name' => $item->get_name(),
+				'sku'  => $product ? (string) $product->get_sku() : '',
+				'qty'  => (int) $item->get_quantity(),
+			);
+		}
+		$address = $o->get_formatted_shipping_address();
+		if ( ! $address ) {
+			$address = $o->get_formatted_billing_address();
+		}
+		$lines = array_values( array_filter( array_map( 'trim', explode( "\n", wp_strip_all_tags( preg_replace( '#<br\s*/?>#i', "\n", (string) $address ) ) ) ) ) );
+		$name  = trim( $o->get_formatted_shipping_full_name() );
+		if ( '' === $name ) {
+			$name = trim( $o->get_formatted_billing_full_name() );
+		}
+		$phone = (string) $o->get_shipping_phone();
+		if ( '' === $phone ) {
+			$phone = (string) $o->get_billing_phone();
+		}
+		return array(
+			'name'    => $name,
+			'address' => $lines,
+			'phone'   => $phone,
+			'method'  => $o->get_shipping_method(),
+			'note'    => $o->get_customer_note(),
+			'items'   => $items,
+		);
+	}
+
+	/* ---------- print buttons in WooCommerce ---------- */
+
+	/** A button in the Actions column of the orders list. */
+	public static function list_action( $actions, $order ) {
+		$actions['eshkolit-print'] = array(
+			'url'    => self::url( $order->get_id() ),
+			'name'   => __( 'Print', 'eshkolit' ),
+			'action' => 'eshkolit-print',
+		);
+		return $actions;
+	}
+
+	private static function order_screens() {
+		$screens = array( 'shop_order' );
+		if ( function_exists( 'wc_get_page_screen_id' ) ) {
+			$screens[] = wc_get_page_screen_id( 'shop-order' );
+		}
+		return $screens;
+	}
+
+	/** A box on the order screen with the print button. */
+	public static function metabox() {
+		add_meta_box( 'eshkolit_slip', __( 'Delivery note', 'eshkolit' ), array( __CLASS__, 'metabox_box' ), self::order_screens(), 'side', 'default' );
+	}
+
+	public static function metabox_box( $post_or_order ) {
+		$order = $post_or_order instanceof WC_Order ? $post_or_order : wc_get_order( $post_or_order->ID );
+		if ( ! $order instanceof WC_Order ) {
+			return;
+		}
+		echo '<p><a class="button eshkolit-print" href="' . esc_url( self::url( $order->get_id() ) ) . '" target="_blank" rel="noopener">' . esc_html__( 'Print delivery note', 'eshkolit' ) . '</a></p>';
+	}
+
+	/** Script and style for the orders list and the order screen only. */
+	public static function admin_assets() {
+		$screen = get_current_screen();
+		if ( ! $screen || ! in_array( $screen->id, array_merge( self::order_screens(), array( 'edit-shop_order' ) ), true ) ) {
+			return;
+		}
+		wp_enqueue_style( 'eshkolit-slip-admin', ESHKOLIT_URL . 'assets/css/slip-admin.css', array(), ESHKOLIT_VERSION );
+		wp_enqueue_script( 'eshkolit-slip-print', ESHKOLIT_URL . 'assets/js/slip-print.js', array(), ESHKOLIT_VERSION, true );
+	}
+
 	/** Layout keys and their labels. */
 	public static function layouts() {
 		return array(

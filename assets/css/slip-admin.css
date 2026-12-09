@@ -1,0 +1,11 @@
+/* Orders list: the print button shows its word, not an icon. */
+.column-wc_actions a.button.eshkolit-print {
+	text-indent: 0;
+	width: auto;
+	padding: 0 8px !important;
+	overflow: visible;
+	line-height: 2;
+}
+.column-wc_actions a.button.eshkolit-print::after {
+	content: none;
+}

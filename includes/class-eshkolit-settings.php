@@ -131,6 +131,9 @@ class Eshkolit_Settings {
 		if ( 'manager' === $section ) {
 			return Eshkolit_Manager::fields();
 		}
+		if ( 'slip' === $section ) {
+			return Eshkolit_Slip::fields();
+		}
 		if ( 'cookies' === $section ) {
 			return Eshkolit_Cookies::fields();
 		}
