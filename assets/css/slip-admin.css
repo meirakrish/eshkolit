@@ -1,11 +1,13 @@
-/* Orders list: the print button shows its word, not an icon. */
-.column-wc_actions a.button.eshkolit-print {
-	text-indent: 0;
-	width: auto;
+/* Orders list: the print button shows its word, not an icon. WooCommerce hides the text of action buttons, so these rules override it. */
+a.button.wc-action-button.eshkolit-print {
+	text-indent: 0 !important;
+	width: auto !important;
+	height: auto !important;
 	padding: 0 8px !important;
-	overflow: visible;
-	line-height: 2;
+	overflow: visible !important;
+	line-height: 2 !important;
+	white-space: nowrap;
 }
-.column-wc_actions a.button.eshkolit-print::after {
-	content: none;
+a.button.wc-action-button.eshkolit-print::after {
+	content: none !important;
 }

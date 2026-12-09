@@ -5,7 +5,7 @@ Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.2.6
+Stable tag: 1.2.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -71,6 +71,9 @@ Eshkolit does not connect to any third-party service, and does not send data fro
 * Holiday dates in data/holidays.json are generated from the Hebrew calendar.
 
 == Changelog ==
+
+= 1.2.7 =
+* The Print button in the orders list shows its label.
 
 = 1.2.6 =
 * Translations now come from translate.wordpress.org; the plugin no longer ships its own translation files.
