@@ -538,8 +538,22 @@
 			histBox.appendChild(nt);
 
 			var pr = el('a', 'ilc-mgr-btn', T.printslip); pr.href = d.slip; pr.target = '_blank'; pr.rel = 'noopener';
+			// Print in a hidden frame on this page; the link still opens the slip in a new tab for middle-click or if the frame fails.
+			pr.addEventListener('click', function (e) {
+				if (e.button || e.ctrlKey || e.metaKey || e.shiftKey) { return; }
+				e.preventDefault();
+				var old = document.getElementById('eshkolit-print-frame');
+				if (old) { old.remove(); }
+				var fr = document.createElement('iframe');
+				fr.id = 'eshkolit-print-frame';
+				fr.title = T.printslip;
+				fr.setAttribute('aria-hidden', 'true');
+				fr.style.cssText = 'position:absolute;width:0;height:0;border:0;opacity:0;pointer-events:none';
+				fr.src = d.slip;
+				document.body.appendChild(fr);
+			});
 			var op2 = el('a', 'ilc-mgr-btn', T.open); op2.href = o.edit; op2.target = '_blank'; op2.rel = 'noopener';
-			var pw = el('div', 'ilc-mgr-foot'); pw.appendChild(ship); pw.appendChild(op2); pw.appendChild(pr);
+			var pw = el('div', 'ilc-mgr-foot'); pw.appendChild(ship); pw.appendChild(pr); pw.appendChild(op2);
 			mainBox.appendChild(pw);
 			showTab();
 		}
